@@ -217,6 +217,7 @@ const Internship = ({ module = 'admin' }) => {
                 showAddButton={true}
                 addButtonLabel="Add Internship"
                 addButtonIcon={<Plus size={18} />}
+                addButtonDisabled={user?.role === "company" && user?.details_comp === false}
                 onAdd={() => navigate(`/${module}/jobs/internship-form`)}
                 showPagination={true}
                 currentPage={currentPage}

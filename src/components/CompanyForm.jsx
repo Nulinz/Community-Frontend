@@ -1,9 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createCompany } from "../services/admin/adminServices";
+import { createCompany, getAllCpmpanies } from "../services/admin/adminServices";
 import FormLayout from "../layout/FormLayout";
 import { useTitle } from "../context/AdminTitle";
-import { useEffect, useMemo } from "react";
+import { useMain } from "../context/MainContext";
+import { useEffect, useMemo, useState } from "react";
 
 /**
  * Standardized domain options for company specialization.
@@ -254,41 +255,106 @@ const companyFormConfig = [
 ];
 
 const CompanyForm = ({ module }) => {
+  const { user, fetchCurrentUser } = useMain();
+  const isStrictAdmin = String(user?.role || "").trim().toLowerCase() === "admin";
+  const isAdmin = isStrictAdmin || (module !== "company" && user?.role !== "company");
   const location = useLocation();
   const navigate = useNavigate();
   const editData = location.state?.editData;
   const isEdit = Boolean(editData?._id || editData?.id || editData);
   const { setTitle } = useTitle();
+  const [existingCompanies, setExistingCompanies] = useState([]);
 
   useEffect(() => {
     setTitle("Company Form");
   }, []);
 
+  // Fetch all existing companies to determine which order_count positions are already taken (admin only)
+  useEffect(() => {
+    if (!isAdmin) return;
+    getAllCpmpanies()
+      .then((res) => {
+        const list = res?.data || (Array.isArray(res) ? res : []);
+        setExistingCompanies(list);
+      })
+      .catch((err) => {
+        console.error("Failed to load existing companies for order check:", err);
+      });
+  }, [isAdmin]);
+
+  // Generate 1 to 500, excluding order_count numbers already taken by other companies
+  const orderCountOptions = useMemo(() => {
+    if (!isAdmin) return [];
+    const currentCompanyId = editData?._id || editData?.id;
+
+    const takenOrders = new Set(
+      existingCompanies
+        .filter((c) => {
+          const cId = c._id || c.id;
+          const isCurrent = currentCompanyId && String(cId) === String(currentCompanyId);
+          return !isCurrent && c.order_count !== null && c.order_count !== undefined && Number(c.order_count) > 0;
+        })
+        .map((c) => Number(c.order_count))
+    );
+
+    const available = [];
+    for (let i = 1; i <= 500; i++) {
+      if (!takenOrders.has(i)) {
+        available.push(String(i));
+      }
+    }
+    return available;
+  }, [existingCompanies, editData, isAdmin]);
+
   /**
-   * Dynamically configure field permissions based on operation mode.
+   * Dynamically configure field permissions and order options based on operation mode.
    * When in edit mode, primary contact coordinates (Official Email and Phone Number)
    * are locked to read-only to prevent unauthorized identity alteration.
    */
   const formConfig = useMemo(() => {
-    return companyFormConfig.map((section) => {
-      if (section.title === "Contact Information") {
-        return {
-          ...section,
-          fields: section.fields.map((field) =>
-            field.name === "phoneNumber" || field.name === "mailId"
-              ? { ...field, readOnly: isEdit }
-              : field
-          ),
-        };
-      }
-      return section;
-    });
-  }, [isEdit]);
+    return companyFormConfig
+      .filter((section) => section.title !== "Verification" || isStrictAdmin)
+      .map((section) => {
+        if (section.title === "Company Details") {
+          return {
+            ...section,
+            fields: isAdmin
+              ? [
+                  ...section.fields,
+                  {
+                    name: "order_count",
+                    label: "Display Order Priority",
+                    type: "select",
+                    options: orderCountOptions,
+                    placeholder: "Select display order (1 is top priority)",
+                    searchable: true,
+                    required: false,
+                  },
+                ]
+              : section.fields,
+          };
+        }
+        if (section.title === "Contact Information") {
+          return {
+            ...section,
+            fields: section.fields.map((field) =>
+              field.name === "phoneNumber" || field.name === "mailId"
+                ? { ...field, readOnly: isEdit }
+                : field
+            ),
+          };
+        }
+        return section;
+      });
+  }, [isEdit, orderCountOptions, isAdmin, isStrictAdmin]);
 
   // ✅ Remap email/phone aliases and domain tags from editData before passing to FormLayout
   const normalizedEditData = editData
     ? {
       ...editData,
+      order_count: editData.order_count !== null && editData.order_count !== undefined && editData.order_count !== ""
+        ? String(editData.order_count)
+        : "",
       mailId: editData.mailId || editData.email || "",
       phoneNumber: editData.phoneNumber || editData.phone || "",
       domains: editData.domains || editData.domain || [],
@@ -301,6 +367,9 @@ const CompanyForm = ({ module }) => {
 
       // Check API success flag
       if (res?.success) {
+        if (user?.role === "company") {
+          await fetchCurrentUser({ silent: true });
+        }
         toast.success(res.message || "Company updated successfully");
         window.dispatchEvent(new CustomEvent("companyProfileUpdated"));
 

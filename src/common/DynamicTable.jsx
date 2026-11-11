@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Plus, ChevronDown, ChevronLeft, ChevronRight, Download } from 'lucide-react';
+import { toast } from 'react-toastify';
 /**
  * Reusable dynamic data table providing integrated search, actions, 
  * responsive layouts, and automatic internal pagination with accurate 
@@ -17,6 +18,8 @@ const DynamicTable = ({
   showAddButton = false,
   addButtonLabel = "Add",
   addButtonIcon,
+  addButtonDisabled = false,
+  disabledAddMessage = "Profile needs to be completed to post.",
   onAdd,
   showExportButton = false,
   exportButtonLabel = "Export CSV",
@@ -94,8 +97,21 @@ const DynamicTable = ({
 
             {showAddButton && (
               <button
-                onClick={onAdd}
-                className="flex items-center gap-2 bg-[#171717] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#171717] transition-all active:scale-95 text-sm shadow-md shadow-blue-100"
+                type="button"
+                aria-disabled={addButtonDisabled}
+                onClick={() => {
+                  if (addButtonDisabled) {
+                    toast.warning(disabledAddMessage, { toastId: "incomplete-profile-post" });
+                    return;
+                  }
+                  onAdd?.();
+                }}
+                title={addButtonDisabled ? disabledAddMessage : addButtonLabel}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
+                  addButtonDisabled
+                    ? "bg-gray-300 text-gray-500 cursor-not-allowed opacity-60 shadow-none"
+                    : "bg-[#171717] text-white hover:bg-black active:scale-95 cursor-pointer shadow-md shadow-blue-100"
+                }`}
               >
                 {addButtonIcon || <Plus size={18} />}
                 {addButtonLabel}

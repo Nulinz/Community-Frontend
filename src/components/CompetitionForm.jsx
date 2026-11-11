@@ -2,9 +2,10 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createCompetition } from "../services/admin/adminServices";
+import { createCompetition, getAllCompetitions } from "../services/admin/adminServices";
 import FormLayout from "../layout/FormLayout";
 import { useOrganizerDisplayName } from "../utils/organizer";
+import { useOrderCountForm } from "../utils/useOrderCountOptions";
 import { useTitle } from "../context/AdminTitle";
 import {
   validateEventFieldChange,
@@ -439,11 +440,18 @@ const CompetitionForm = () => {
     }
   };
 
+  const { resolvedConfig, normalizedEditData } = useOrderCountForm(
+    competitionFormConfig,
+    getAllCompetitions,
+    editData,
+    userRole === "admin"
+  );
+
   return (
     <>
       <FormLayout
-        config={competitionFormConfig}
-        editData={editData}
+        config={resolvedConfig}
+        editData={normalizedEditData}
         onSubmit={handleSubmit}
         staticOverrides={{ organizer: organizerName }}
         dateFields={["eventDate", "eventEndDate", "registrationStartDate", "registrationEndDate"]}

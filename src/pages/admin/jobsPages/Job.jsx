@@ -70,6 +70,11 @@ const Job = ({ module = 'admin' }) => {
                 company: item?.companyName || '-',
                 date: formatDate(item?.applicationDeadline || item?.createdAt),
                 jobType: item?.jobType || item?.jobCategory || 'Full Time',
+                experience: item?.experienceFrom === 0 && item?.experienceTo === 0
+                    ? 'Fresher'
+                    : (item?.experienceFrom !== undefined && item?.experienceTo !== undefined
+                        ? `${item.experienceFrom} - ${item.experienceTo} Yrs`
+                        : (item?.experience ? `${item.experience}` : '-')),
                 salary: item?.salary ? `Rs ${item.salary}` : 'Rs 0',
                 location: item?.location || '-',
                 applied: item?.appliedCount || 0,
@@ -133,6 +138,7 @@ const Job = ({ module = 'admin' }) => {
         },
         { title: 'Date', dataIndex: 'date', key: 'date' },
         { title: 'Job Type', dataIndex: 'jobType', key: 'jobType' },
+        { title: 'Experience', dataIndex: 'experience', key: 'experience' },
         { title: 'Salary', dataIndex: 'salary', key: 'salary' },
         { title: 'Applied', dataIndex: 'applied', key: 'applied' },
         {
@@ -213,6 +219,7 @@ const Job = ({ module = 'admin' }) => {
                 showAddButton={true}
                 addButtonLabel="Add Job"
                 addButtonIcon={<Plus size={18} />}
+                addButtonDisabled={user?.role === "company" && user?.details_comp === false}
                 onAdd={() => navigate(`/${module}/jobs/job-form`)}
                 showPagination={true}
                 currentPage={currentPage}

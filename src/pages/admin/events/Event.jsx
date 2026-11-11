@@ -221,6 +221,7 @@ const Event = () => {
         showAddButton={true}
         addButtonLabel="Add Event"
         addButtonIcon={<Plus size={18} />}
+        addButtonDisabled={user?.role === "company" && user?.details_comp === false}
         onAdd={() => navigate(dynamicPath("events-form"))}
         showPagination={true}
         currentPage={currentPage}

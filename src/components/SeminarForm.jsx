@@ -2,9 +2,10 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createSeminar } from "../services/admin/adminServices";
+import { createSeminar, getAllSeminars } from "../services/admin/adminServices";
 import FormLayout from "../layout/FormLayout";
 import { useOrganizerDisplayName } from "../utils/organizer";
+import { useOrderCountForm } from "../utils/useOrderCountOptions";
 import { useTitle } from "../context/AdminTitle";
 import {
   validateEventFieldChange,
@@ -393,11 +394,18 @@ const SeminarForm = () => {
     }
   };
 
+  const { resolvedConfig, normalizedEditData } = useOrderCountForm(
+    seminarFormConfig,
+    getAllSeminars,
+    editData,
+    userRole === "admin"
+  );
+
   return (
     <>
       <FormLayout
-        config={seminarFormConfig}
-        editData={editData}
+        config={resolvedConfig}
+        editData={normalizedEditData}
         onSubmit={handleSubmit}
         staticOverrides={{ organizer: organizerName }}
         dateFields={["eventDate", "eventEndDate", "registrationStartDate", "registrationEndDate"]}

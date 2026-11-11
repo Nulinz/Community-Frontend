@@ -1,7 +1,8 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createJob, updateJob, getCompanyNames } from "../services/admin/adminServices";
+import { createJob, updateJob, getCompanyNames, getAllJobs } from "../services/admin/adminServices";
 import { useOrganizerDisplayName } from "../utils/organizer";
+import { useOrderCountOptions, injectOrderCountField, withNormalizedOrderCount } from "../utils/useOrderCountOptions";
 import FormLayout from "../layout/FormLayout";
 import { useState, useEffect, useMemo } from "react";
 import { useTitle } from "../context/AdminTitle";
@@ -120,6 +121,25 @@ const getJobFormConfig = ({ isAdmin, companyOptions }) => [
         required: false,
         showWhen: { field: "salaryType", value: "Range" },
       },
+      {
+        name: "experienceRange",
+        label: "Required Experience (Years)",
+        type: "dual-range",
+        min: 0,
+        max: 10,
+        step: 1,
+        defaultValue: { from: 0, to: 3 },
+        required: true,
+        span: 2,
+      },
+      {
+        name: "externalRegistrationLink",
+        label: "External Application Form (If any)",
+        type: "text",
+        placeholder: "e.g. https://company.com/careers/job-123 or Google Form URL",
+        required: false,
+        hint: "If you have an external application form or career portal, candidates can use this link to apply directly.",
+      },
     ],
   },
   {
@@ -162,6 +182,10 @@ const JobForm = () => {
     if (!rawEditData) return undefined;
     return {
       ...rawEditData,
+      experienceRange: {
+        from: rawEditData.experienceFrom !== undefined && rawEditData.experienceFrom !== null ? Number(rawEditData.experienceFrom) : 0,
+        to: rawEditData.experienceTo !== undefined && rawEditData.experienceTo !== null ? Number(rawEditData.experienceTo) : (Number(rawEditData.experienceFrom) || 3),
+      },
       ...(rawEditData.salaryType === "Range" && String(rawEditData.salary).includes("-")
         ? {
             salaryMin: rawEditData.salaryMin ?? rawEditData.salary.split("-")[0],
@@ -209,26 +233,40 @@ const JobForm = () => {
     };
   }, [isAdmin]);
 
+  const orderCountOptions = useOrderCountOptions(getAllJobs, editData, isAdmin);
+
   // Resolve initial data for edit mode, matching registered company or defaulting to Other
   const resolvedEditData = useMemo(() => {
     if (!editData) return undefined;
-    if (!isAdmin) return editData;
+    const normalized = withNormalizedOrderCount(editData);
+    const base = {
+      ...normalized,
+      experienceRange: normalized.experienceRange || {
+        from: normalized.experienceFrom !== undefined ? Number(normalized.experienceFrom) : 0,
+        to: normalized.experienceTo !== undefined ? Number(normalized.experienceTo) : 3,
+      },
+    };
+    if (!isAdmin) return base;
 
-    const currentCompany = editData.companyName || editData.organizer || "";
+    const currentCompany = normalized.companyName || normalized.organizer || "";
     const isKnown = companyOptions.length > 1 && companyOptions.includes(currentCompany) && currentCompany !== "Other";
     const selectedCompany = isKnown ? currentCompany : (currentCompany ? "Other" : "");
 
     return {
-      ...editData,
+      ...base,
       selectedCompany: selectedCompany || "Other",
       companyName: currentCompany,
-      companyLogo: editData.companyLogo || "",
+      companyLogo: normalized.companyLogo || "",
     };
   }, [editData, isAdmin, companyOptions]);
 
   const formConfig = useMemo(() => {
-    return getJobFormConfig({ isAdmin, companyOptions });
-  }, [isAdmin, companyOptions]);
+    return injectOrderCountField(
+      getJobFormConfig({ isAdmin, companyOptions }),
+      orderCountOptions,
+      isAdmin
+    );
+  }, [isAdmin, companyOptions, orderCountOptions]);
 
   const handleFieldChange = (fieldName, value, currentData) => {
     return validateOpportunityFieldChange(fieldName, value, currentData, !!editData?._id, {
@@ -289,6 +327,38 @@ const JobForm = () => {
         cleanPayload.salaryMin = 0;
         cleanPayload.salaryMax = 0;
       }
+
+      // Extract and normalize dual-range experience bounds into numeric fields
+      const parseNum = (val, fallback = 0) => {
+        const num = Number(val);
+        return isNaN(num) ? fallback : num;
+      };
+
+      let expFrom = 0;
+      let expTo = 0;
+      const rawExpRange = cleanPayload.experienceRange;
+
+      if (rawExpRange && typeof rawExpRange === "object") {
+        expFrom = parseNum(rawExpRange.from, 0);
+        expTo = parseNum(rawExpRange.to, Math.max(expFrom, 3));
+      } else if (typeof rawExpRange === "string" && rawExpRange.trim().startsWith("{")) {
+        try {
+          const parsed = JSON.parse(rawExpRange);
+          expFrom = parseNum(parsed?.from, 0);
+          expTo = parseNum(parsed?.to, Math.max(expFrom, 3));
+        } catch (_err) {
+          expFrom = parseNum(cleanPayload.experienceFrom, 0);
+          expTo = parseNum(cleanPayload.experienceTo, 0);
+        }
+      } else {
+        expFrom = parseNum(cleanPayload.experienceFrom, 0);
+        expTo = parseNum(cleanPayload.experienceTo, 0);
+      }
+
+      cleanPayload.experienceFrom = Math.max(0, expFrom);
+      cleanPayload.experienceTo = Math.max(cleanPayload.experienceFrom, expTo);
+      // Remove frontend-only slider object so it is never sent as [object Object]
+      delete cleanPayload.experienceRange;
 
       // Build multipart FormData whenever a custom logo File is provided
       const hasFileUpload = cleanPayload.companyLogo instanceof File;

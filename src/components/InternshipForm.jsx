@@ -1,8 +1,9 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createInternship, updateInternship, getCompanyNames } from "../services/admin/adminServices";
+import { createInternship, updateInternship, getCompanyNames, getAllInternships } from "../services/admin/adminServices";
 import { useOrganizerDisplayName } from "../utils/organizer";
+import { useOrderCountOptions, injectOrderCountField, withNormalizedOrderCount } from "../utils/useOrderCountOptions";
 import FormLayout from "../layout/FormLayout";
 import { useState, useEffect, useMemo } from "react";
 import { useTitle } from "../context/AdminTitle";
@@ -101,6 +102,14 @@ const getInternshipFormConfig = ({ isAdmin, companyOptions }) => [
         type: "number",
         placeholder: "e.g. 15000",
         showWhen: { field: "internshipType", value: "Paid" },
+      },
+      {
+        name: "externalRegistrationLink",
+        label: "External Application Form (If any)",
+        type: "text",
+        placeholder: "e.g. https://company.com/internships/apply or Google Form URL",
+        required: false,
+        hint: "If you have an external application form or career portal, candidates can use this link to apply directly.",
       },
     ],
   },
@@ -220,26 +229,33 @@ const InternshipForm = () => {
     };
   }, [isAdmin]);
 
+  const orderCountOptions = useOrderCountOptions(getAllInternships, editData, isAdmin);
+
   // Resolve initial data for edit mode, matching registered company or defaulting to Other
   const resolvedEditData = useMemo(() => {
     if (!editData) return undefined;
-    if (!isAdmin) return editData;
+    const normalized = withNormalizedOrderCount(editData);
+    if (!isAdmin) return normalized;
 
-    const currentCompany = editData.companyName || editData.organizer || "";
+    const currentCompany = normalized.companyName || normalized.organizer || "";
     const isKnown = companyOptions.length > 1 && companyOptions.includes(currentCompany) && currentCompany !== "Other";
     const selectedCompany = isKnown ? currentCompany : (currentCompany ? "Other" : "");
 
     return {
-      ...editData,
+      ...normalized,
       selectedCompany: selectedCompany || "Other",
       companyName: currentCompany,
-      companyLogo: editData.companyLogo || "",
+      companyLogo: normalized.companyLogo || "",
     };
   }, [editData, isAdmin, companyOptions]);
 
   const formConfig = useMemo(() => {
-    return getInternshipFormConfig({ isAdmin, companyOptions });
-  }, [isAdmin, companyOptions]);
+    return injectOrderCountField(
+      getInternshipFormConfig({ isAdmin, companyOptions }),
+      orderCountOptions,
+      isAdmin
+    );
+  }, [isAdmin, companyOptions, orderCountOptions]);
 
   const handleFieldChange = (fieldName, value, currentData) => {
     return validateOpportunityFieldChange(fieldName, value, currentData, !!editData?._id, {

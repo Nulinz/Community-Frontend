@@ -20,6 +20,7 @@ import { useTitle } from '../context/AdminTitle';
 import { EducationIcon } from './icons';
 import StatusActionButtons from '../common/AcceptRejectButtons';
 import PageLoader from '../common/PageLoader';
+import OrderCountDisplay from '../common/OrderCountDisplay';
 
 const EventProfile = () => {
     const { id } = useParams();
@@ -114,13 +115,13 @@ const EventProfile = () => {
 
     /**
      * Reusable card container standardizing padding, rounded surface borders,
-     * and full-height flex column stretching so that sibling cards in any grid
-     * row maintain equal vertical alignment.
+     * and fixed-height flex column layout so sibling cards in any grid row stay
+     * uniform while pinning the heading and scrolling overflow content inside.
      */
     const InfoCard = ({ title, children, className = "" }) => (
-        <div className={`bg-white p-5 sm:p-6 lg:p-7 rounded-[20px] md:rounded-[24px] shadow-sm border border-gray-100 flex flex-col h-full ${className}`}>
-            {title && <h3 className="text-[18px] sm:text-[20px] font-bold text-[#1a1a1a] mb-5 sm:mb-7">{title}</h3>}
-            <div className="flex-1 min-w-0">
+        <div className={`bg-white p-5 sm:p-6 lg:p-7 rounded-[20px] md:rounded-[24px] shadow-sm border border-gray-100 flex flex-col h-[300px] sm:h-[340px] ${className}`}>
+            {title && <h3 className="shrink-0 text-[18px] sm:text-[20px] font-bold text-[#1a1a1a] mb-5 sm:mb-7">{title}</h3>}
+            <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pr-2">
                 {children}
             </div>
         </div>
@@ -264,7 +265,7 @@ const EventProfile = () => {
 
                 {/* Hero Banner */}
                 <div
-                    className="relative overflow-hidden rounded-[20px] md:rounded-[22px] xl:rounded-[24px] text-white p-5 pt-8 pb-6 sm:p-6 md:p-7 lg:p-8 xl:p-10 xl:pt-16 xl:pb-10 min-h-[320px] md:min-h-[360px] lg:min-h-[380px] xl:min-h-[400px] flex flex-col xl:flex-row justify-between xl:items-end gap-6 md:gap-7 xl:gap-8 mb-6 md:mb-7 xl:mb-8"
+                    className="relative overflow-hidden rounded-[20px] md:rounded-[22px] xl:rounded-[24px] text-white p-5 pt-8 pb-6 sm:p-6 md:p-7 lg:p-8 xl:p-10 xl:pt-16 xl:pb-10 min-h-[320px] md:min-h-[360px] lg:min-h-[380px] xl:min-h-[400px] flex flex-col justify-between gap-4 md:gap-6 xl:gap-8 mb-6 md:mb-7 xl:mb-8"
                     style={{
                         backgroundColor: '#0a0f26',
                         backgroundImage: `linear-gradient(to right, rgba(10, 15, 38, 0.95), rgba(10, 15, 38, 0.4)), url('${event.coverImage ? `${BASE_URL}/${event.coverImage}` : 'https://images.unsplash.com/photo-1540575861501-7cf05a4b125a?auto=format&fit=crop&q=80&w=2000'}')`,
@@ -272,9 +273,14 @@ const EventProfile = () => {
                         backgroundPosition: 'center'
                     }}
                 >
-                    <div className="z-10">
-                        <h1 className="text-[24px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[48px] font-extrabold leading-tight mb-4 md:mb-6 xl:mb-8">{event.eventName}</h1>
-                        <div className="grid grid-cols-1 gap-y-2 font-source text-[13px] sm:text-[14px] md:text-[15px] xl:text-[16px] font-normal text-[#FFFFFF]">
+                    {/* Full-width title row prevents narrow-column wrapping from inflating the cover image height */}
+                    <h1 className="z-10 w-full break-words text-[24px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[48px] font-extrabold leading-tight">
+                        {event.eventName}
+                    </h1>
+
+                    {/* Bottom Row: Event Metadata & Stats Widgets */}
+                    <div className="z-10 w-full flex flex-col xl:flex-row justify-between xl:items-end gap-6 md:gap-7 xl:gap-8">
+                        <div className="min-w-0 flex-1 grid grid-cols-1 gap-y-2 font-source text-[13px] sm:text-[14px] md:text-[15px] xl:text-[16px] font-normal text-[#FFFFFF]">
                             <span className="flex items-center gap-2"><EducationIcon /> {event.organizer}</span>
                             {String(event?.mode || '').trim().toLowerCase() !== 'online' && (
                                 <span className="flex items-center gap-2"><MapPin size={16} /> {formatAddress(event)}</span>
@@ -283,29 +289,29 @@ const EventProfile = () => {
                             <span className="flex items-center gap-2"><CalendarDays size={16} /> {event.eventDate ? (event.eventEndDate ? `${new Date(event.eventDate).toLocaleDateString()} - ${new Date(event.eventEndDate).toLocaleDateString()}` : new Date(event.eventDate).toLocaleDateString()) : 'N/A'}</span>
                             <span className="flex items-center gap-2"><Clock size={16} /> {calculateEventDuration(event.eventDate, event.eventEndDate, event.eventStartTime, event.eventEndTime)}</span>
                         </div>
-                    </div>
 
-                    <div className="z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:flex gap-3 md:gap-4 xl:gap-4 items-stretch xl:items-end w-full xl:w-auto">
-                        <div className="bg-[linear-gradient(119.97deg,_#171717_0%,_#171717_100%)] p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center shadow-lg w-full xl:w-auto">
-                            <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#FFFFFF] mb-1">Total Registration</p>
-                            <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#ffffff] text-source">{registrations.count} <span className='text-[20px] text-gray-300 ' >/{event?.totalSeats}</span></p>
-                        </div>
-                        <div className="bg-white p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center text-gray-900 shadow-xl w-full xl:w-auto">
-                            <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#64748B] mb-1">Revenue Generated</p>
-                            <div className="flex items-center gap-1">
-                                <IndianRupee size={24} className="text-[#171717] font-bold" />
-
-                                <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#171717] text-source">
-                                    {registrations?.revenue?.totalAmount || 0}
-                                </p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:flex gap-3 md:gap-4 xl:gap-4 items-stretch xl:items-end w-full xl:w-auto">
+                            <div className="bg-[linear-gradient(119.97deg,_#171717_0%,_#171717_100%)] p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center shadow-lg w-full xl:w-auto">
+                                <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#FFFFFF] mb-1">Total Registration</p>
+                                <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#ffffff] text-source">{registrations.count} <span className='text-[20px] text-gray-300 ' >/{event?.totalSeats}</span></p>
                             </div>
-                        </div>
-                        <div className="bg-white p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center text-gray-900 shadow-xl w-full xl:w-auto col-span-2 sm:col-span-1">
-                            <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#64748B] mb-1">Days Remaining</p>
-                            <div className="flex items-center gap-1">
-                                <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#171717] text-source">
-                                    {getRemainingDays(event.eventDate)}
-                                </p>
+                            <div className="bg-white p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center text-gray-900 shadow-xl w-full xl:w-auto">
+                                <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#64748B] mb-1">Revenue Generated</p>
+                                <div className="flex items-center gap-1">
+                                    <IndianRupee size={24} className="text-[#171717] font-bold" />
+
+                                    <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#171717] text-source">
+                                        {registrations?.revenue?.totalAmount || 0}
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="bg-white p-3 sm:p-3.5 md:p-4 xl:p-6 rounded-[14px] sm:rounded-[16px] xl:rounded-[24px] min-w-0 xl:min-w-[180px] flex flex-col justify-center text-gray-900 shadow-xl w-full xl:w-auto col-span-2 sm:col-span-1">
+                                <p className="font-source text-[8px] sm:text-[9px] md:text-[10px] xl:text-[10px] font-semibold leading-[13px] sm:leading-[14px] tracking-[0.5px] align-middle uppercase text-[#64748B] mb-1">Days Remaining</p>
+                                <div className="flex items-center gap-1">
+                                    <p className="text-[18px] sm:text-[20px] md:text-[22px] lg:text-[24px] xl:text-[30px] font-bold leading-[24px] sm:leading-[26px] md:leading-[28px] lg:leading-[30px] xl:leading-[36px] tracking-[0px] align-middle text-[#171717] text-source">
+                                        {getRemainingDays(event.eventDate)}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -338,6 +344,7 @@ const EventProfile = () => {
                         )}
                     </div>
                     <div className="flex flex-wrap xl:flex-nowrap gap-3 md:gap-4 items-center">
+                        <OrderCountDisplay orderCount={event.order_count} variant="badge" />
                         {
                             event.status === "approved" &&
                             <>

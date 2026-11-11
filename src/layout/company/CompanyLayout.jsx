@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Plus } from "lucide-react";
+import { toast } from "react-toastify";
 import AppLayout from "../AppLayout";
 import { assets } from "../../assets/assets";
 import { useMain } from "../../context/MainContext";
@@ -23,15 +24,29 @@ const CompanyLayout = () => {
     { name: 'Projects', path: '/company/jobs/freelance', icon: assets.project },
     { name: 'Events', path: '/company/events', icon: assets.event_i },
     { name: 'Competition / Hackathon', path: '/company/competition', icon: assets.competition_i },
-    { name: 'Partners', path: '/company/partners', icon: assets.partners },
+    { name: 'Companies', path: '/company/companies', icon: assets.partners },
     { name: 'Profile', path: '/company/company', icon: assets.comp_i },
   ];
+
+  const isProfileIncomplete = user?.role === "company" && user?.details_comp === false;
 
   const sidebarAction = (
     <button
       type="button"
-      onClick={() => setIsAddPostModalOpen(true)}
-      className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-white text-[#171717] text-[15px] font-bold border border-dashed border-gray-300 transition-all active:scale-95 cursor-pointer"
+      aria-disabled={isProfileIncomplete}
+      onClick={() => {
+        if (isProfileIncomplete) {
+          toast.warning("Profile needs to be completed to post.", { toastId: "incomplete-profile-post" });
+          return;
+        }
+        setIsAddPostModalOpen(true);
+      }}
+      title={isProfileIncomplete ? "Profile needs to be completed to post." : "Add Post"}
+      className={`w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-[15px] font-bold border border-dashed transition-all ${
+        isProfileIncomplete
+          ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60"
+          : "bg-white text-[#171717] border-gray-300 active:scale-95 cursor-pointer hover:bg-gray-50"
+      }`}
     >
       <Plus size={18} />
       <span>Add Post</span>

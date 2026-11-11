@@ -15,6 +15,7 @@ import { useMain } from '../../../context/MainContext';
 import { useTitle } from '../../../context/AdminTitle';
 import ConfirmActionButton from '../../../common/ConfirmActionButton';
 import Icon from '../../../components/icons';
+import OrderCountDisplay from '../../../common/OrderCountDisplay';
 
 dayjs.extend(relativeTime);
 
@@ -114,7 +115,7 @@ const CompanyProfile = ({ module }) => {
   const DetailItem = ({ label, value }) => (
     <div className="space-y-1">
       <p className="text-[16px] font-semibold text-primary leading-normal">{label}</p>
-      <p className="text-[14px] font-medium text-secondary leading-normal">{value}</p>
+      <div className="text-[14px] font-medium text-secondary leading-normal">{value}</div>
     </div>
   );
   const filteredPeople = (followers?.data || []).filter((item) =>
@@ -320,6 +321,28 @@ const CompanyProfile = ({ module }) => {
                     <span className={`w-2 h-2 rounded-full ${company.is_active ? 'bg-[#12B76A]' : 'bg-gray-400'}`} />
                     {company.is_active ? 'Active' : 'Inactive'}
                   </span>
+
+                  {/* Verification Status Badge */}
+                  {(() => {
+                    const status = company.verificationStatus || 'Pending';
+                    const isVerified = String(status).toLowerCase() === 'verified';
+                    const isRejected = String(status).toLowerCase() === 'rejected';
+                    const badgeClass = isVerified
+                      ? 'bg-[#ECFDF3] text-[#027A48] border border-[#A6F4C5]'
+                      : isRejected
+                      ? 'bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]'
+                      : 'bg-[#FEF0C7] text-[#B54708] border border-[#FEDF89]';
+
+                    return (
+                      <span className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[14px] font-semibold ${badgeClass}`}>
+                        <span className="w-2 h-2 rounded-full bg-current opacity-80" />
+                        {status}
+                      </span>
+                    );
+                  })()}
+
+                  {/* Admin-only Display Order Priority Badge */}
+                  <OrderCountDisplay orderCount={company.order_count} variant="badge" />
                 </div>
                 <p className="text-[14px] text-secondary">
                   <span className='text-[16px] font-semibold'>{company.companyTagLine} .</span> {company.city}, {company.state}
@@ -420,6 +443,38 @@ const CompanyProfile = ({ module }) => {
         {activeTab === 'About' && (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 pt-6">
             <div className="space-y-5">
+              {/* <SectionCard title="Verification & Display Settings">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <DetailItem
+                    label="Verification Status"
+                    value={
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-semibold ${
+                        String(company.verificationStatus).toLowerCase() === 'verified'
+                          ? 'bg-[#ECFDF3] text-[#027A48]'
+                          : String(company.verificationStatus).toLowerCase() === 'rejected'
+                          ? 'bg-[#FEF3F2] text-[#B42318]'
+                          : 'bg-[#FEF0C7] text-[#B54708]'
+                      }`}>
+                        <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                        {company.verificationStatus || 'Pending'}
+                      </span>
+                    }
+                  />
+                  <DetailItem
+                    label="Display Priority Order"
+                    value={
+                      company.order_count && Number(company.order_count) > 0 ? (
+                        <span className="inline-flex items-center gap-1 font-bold text-blue-700">
+                          #{company.order_count} <span className="text-xs font-normal text-secondary">(Position {company.order_count})</span>
+                        </span>
+                      ) : (
+                        'Unranked (Standard)'
+                      )
+                    }
+                  />
+                </div>
+              </SectionCard> */}
+
               <SectionCard title="Contact Information">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                   <DetailItem label="Contact Person Name" value={company.contactPersonName} />
@@ -639,7 +694,7 @@ const CompanyProfile = ({ module }) => {
                 { title: 'Education', dataIndex: 'education', key: 'education' },
                 { title: 'Degree', dataIndex: 'degree', key: 'degree' },
                 // { title: 'Contact', dataIndex: 'contact', key: 'contact' },
-                // { title: 'Email', dataIndex: 'email', key: 'email' },
+                { title: 'Email', dataIndex: 'email', key: 'email' },
                 { title: 'Followed On', dataIndex: 'followedAt', key: 'followedAt' },
               ]}
               dataSource={filteredPeople?.map((person, i) => ({

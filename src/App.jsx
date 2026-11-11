@@ -190,7 +190,7 @@ const App = () => {
             <Route path="company-form" element={<CompanyForm module="company" />} />
             <Route path="company-profile/:id" element={<CompanyProfile module="company" />} />
             <Route path="company-profile" element={<CompanyProfile module="company" />} />
-            <Route path="partners" element={<Partners />} />
+            <Route path="companies" element={<Partners />} />
             <Route path="events" element={<Event />} />
             <Route path="events-form" element={<EventForm />} />
             <Route path="event-profile/:id" element={<EventProfile />} />

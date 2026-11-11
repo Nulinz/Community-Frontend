@@ -28,6 +28,8 @@ const Freelance = ({ module = 'admin' }) => {
     const { setTitle } = useTitle();
     const navigate = useNavigate();
     const { user, dynamicPath } = useMain();
+    const isAdmin = String(user?.role || '').trim().toLowerCase() === 'admin';
+    const sectionLabel = isAdmin ? "Envy (Freelancing)" : "Projects";
 
     const handleConfirmDelete = async () => {
         if (!deleteTarget) return;
@@ -45,7 +47,7 @@ const Freelance = ({ module = 'admin' }) => {
             setIsDeleting(false);
         }
     };
-    useEffect(() => { setTitle("Projects"); }, []);
+    useEffect(() => { setTitle(sectionLabel); }, [sectionLabel, setTitle]);
 
     useEffect(() => {
         fetchFreelances(activeTab);
@@ -84,7 +86,6 @@ const Freelance = ({ module = 'admin' }) => {
         try {
             setIsLoading(true);
             const response = await getAllFreelances(status);
-            const isAdmin = user?.role === "admin";
             const mappedData = (response?.data || []).map((item) => {
                 const formattedBudget = formatBudget(item?.budget, item?.salary);
                 return {
@@ -244,8 +245,9 @@ const Freelance = ({ module = 'admin' }) => {
                 searchPlaceholder="Search ..."
                 onSearch={handleSearch}
                 showAddButton={true}
-                addButtonLabel="Add Projects"
+                addButtonLabel={`Add ${sectionLabel}`}
                 addButtonIcon={<Plus size={18} />}
+                addButtonDisabled={user?.role === "company" && user?.details_comp === false}
                 onAdd={() => navigate(`/${module}/jobs/freelance-form`)}
                 showPagination={true}
                 currentPage={currentPage}

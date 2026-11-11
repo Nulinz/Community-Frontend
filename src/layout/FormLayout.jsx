@@ -78,6 +78,9 @@ export const cleanHiddenFields = (config, data) => {
 const getInitialFieldValue = (field) => {
   if (field.defaultValue !== undefined) return field.defaultValue;
   if (field.type === "checkbox" || field.type === "multiselect" || field.type === "searchable-multiselect") return [];
+  if (field.type === "dual-range" || field.type === "range-slider") {
+    return { from: field.min ?? 0, to: field.defaultTo ?? 3 };
+  }
   if (field.type === "toggle") {
     return Array.isArray(field.options) && field.options.length === 2
       ? field.options[1]
@@ -93,6 +96,9 @@ const getInitialFieldValue = (field) => {
 
 const hasMeaningfulValue = (value) => {
   if (Array.isArray(value)) return value.length > 0;
+  if (value && typeof value === "object" && ("from" in value || "to" in value)) {
+    return value.from !== undefined && value.to !== undefined;
+  }
   return toCleanString(value).length > 0;
 };
 
@@ -1258,6 +1264,98 @@ const FileInput = ({ field, value, onChange, hasError }) => {
   );
 };
 
+/**
+ * Dual-Thumb Dragging Range Slider
+ * Enables selecting a numeric bounded range (e.g. Experience From & To in years).
+ * Displays a live descriptive tag, draggable dual handles with min/max safety clamping,
+ * and an active visual progress bar between the two thumbs.
+ */
+const DualRangeInput = ({ field, value, onChange, hasError }) => {
+  const min = field.min ?? 0;
+  const max = field.max ?? 10;
+  const step = field.step ?? 1;
+
+  let resolvedVal = value;
+  if (typeof resolvedVal === "string" && resolvedVal.trim().startsWith("{")) {
+    try {
+      resolvedVal = JSON.parse(resolvedVal);
+    } catch (_e) {
+      resolvedVal = null;
+    }
+  }
+
+  const rawFrom = resolvedVal && typeof resolvedVal === "object" && resolvedVal.from !== undefined ? Number(resolvedVal.from) : (field.defaultValue?.from ?? min);
+  const rawTo = resolvedVal && typeof resolvedVal === "object" && resolvedVal.to !== undefined ? Number(resolvedVal.to) : (field.defaultValue?.to ?? Math.min(max, min + 3));
+
+  const fromVal = Math.max(min, Math.min(max, isNaN(rawFrom) ? min : rawFrom));
+  const toVal = Math.max(fromVal, Math.min(max, isNaN(rawTo) ? Math.min(max, min + 3) : rawTo));
+
+  const handleFromChange = (e) => {
+    const nextFrom = Number(e.target.value);
+    const clampedFrom = Math.min(nextFrom, toVal);
+    onChange({ from: clampedFrom, to: toVal });
+  };
+
+  const handleToChange = (e) => {
+    const nextTo = Number(e.target.value);
+    const clampedTo = Math.max(nextTo, fromVal);
+    onChange({ from: fromVal, to: clampedTo });
+  };
+
+  const leftPercent = ((fromVal - min) / (max - min)) * 100;
+  const rightPercent = 100 - ((toVal - min) / (max - min)) * 100;
+
+  const getRangeDescriptor = () => {
+    if (fromVal === 0 && toVal === 0) return "Fresher (0 Years)";
+    if (fromVal === 0) return `0 - ${toVal} Years (Freshers & Experienced)`;
+    if (fromVal === toVal) return `${fromVal} Year${fromVal === 1 ? "" : "s"}`;
+    return `${fromVal} - ${toVal} Years`;
+  };
+
+  return (
+    <div className={`p-4 rounded-xl border bg-gray-50/70 transition-all ${hasError ? "border-red-500 bg-red-50/20" : "border-gray-200"}`}>
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Experience Range</span>
+        <span className="px-3 py-1 bg-[#171717] text-white text-xs font-bold rounded-full shadow-sm">
+          {getRangeDescriptor()}
+        </span>
+      </div>
+
+      <div className="relative h-7 flex items-center my-2">
+        <div className="absolute w-full h-2.5 bg-gray-200 rounded-full" />
+        <div
+          className="absolute h-2.5 bg-[#171717] rounded-full transition-all"
+          style={{ left: `${leftPercent}%`, right: `${rightPercent}%` }}
+        />
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={fromVal}
+          onChange={handleFromChange}
+          className="absolute w-full appearance-none bg-transparent pointer-events-none accent-[#171717] z-20 cursor-pointer h-2.5 [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#171717] [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#171717]"
+        />
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={toVal}
+          onChange={handleToChange}
+          className="absolute w-full appearance-none bg-transparent pointer-events-none accent-[#171717] z-20 cursor-pointer h-2.5 [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#171717] [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#171717]"
+        />
+      </div>
+
+      <div className="flex justify-between text-[11px] text-gray-400 font-medium px-0.5 mt-1">
+        <span>0 Yrs (Fresher)</span>
+        <span>5 Yrs</span>
+        <span>10+ Yrs</span>
+      </div>
+    </div>
+  );
+};
+
 // ─── FormInput ──────────────────────────────────────────────
 const FormInput = ({
   field,
@@ -1270,6 +1368,10 @@ const FormInput = ({
   countryCode,
   onCountryCodeChange,
 }) => {
+  if (field.type === "dual-range" || field.type === "range-slider") {
+    return <DualRangeInput field={field} value={value} onChange={onChange} hasError={hasError} />;
+  }
+
   if (field.type === "checkbox") {
     const selectedValues = Array.isArray(value) ? value : [];
     return (
@@ -1815,6 +1917,9 @@ const FormLayout = ({
             payload[payloadKey] = rawValue;
           } else if (field.type === "multiselect" || field.type === "searchable-multiselect" || Array.isArray(rawValue)) {
             payload[payloadKey] = Array.isArray(rawValue) ? rawValue : [];
+          } else if (field.type === "dual-range" || field.type === "range-slider") {
+            // Preserve dual-slider composite range object for consumers
+            payload[payloadKey] = rawValue && typeof rawValue === "object" ? rawValue : { from: 0, to: 0 };
           } else {
             payload[payloadKey] = toCleanString(rawValue);
           }
@@ -1864,6 +1969,7 @@ const FormLayout = ({
       if (value == null) return;
       if (value instanceof File) { formData.append(key, value); return; }
       if (Array.isArray(value)) { formData.append(key, JSON.stringify(value)); return; }
+      if (typeof value === "object") { formData.append(key, JSON.stringify(value)); return; }
       formData.append(key, String(value));
     });
     return formData;
@@ -2405,10 +2511,10 @@ const FormLayout = ({
             <div className="p-5 md:p-6 space-y-3.5 bg-gray-50/50">
               <div className="bg-white p-4 sm:p-5 rounded-xl border border-amber-100/90 shadow-xs space-y-3">
                 <p className="text-gray-800 text-sm leading-relaxed">
-                  <span className="font-semibold text-gray-900">Please note:</span> GradEnvy’s event management features — including attendance tracking, college dashboards, participant data management, certificate generation, and related event services — are available only for events managed through GradEnvy and may not apply to externally registered events.
+                  <span className="font-semibold text-gray-900">Please note:</span> GradEnvy’s direct management features — including attendance tracking, candidate/participant dashboards, application management, certificate generation, and related services — are available for postings managed through GradEnvy and may not apply to externally registered opportunities.
                 </p>
                 <p className="text-gray-600 text-xs sm:text-sm leading-relaxed pt-3 border-t border-gray-100">
-                  Any issues related to the external registration website or services should be addressed with the respective event organizer/platform.
+                  Any issues related to the external registration or application website should be addressed with the respective company/organizer.
                 </p>
               </div>
             </div>

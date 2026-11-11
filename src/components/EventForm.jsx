@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { createEvent } from "../services/admin/adminServices";
+import { createEvent, getAllEvents } from "../services/admin/adminServices";
 import FormLayout from "../layout/FormLayout";
 import { useOrganizerDisplayName } from "../utils/organizer";
+import { useOrderCountForm } from "../utils/useOrderCountOptions";
 import { useTitle } from "../context/AdminTitle";
 import {
   validateEventFieldChange,
@@ -415,11 +416,18 @@ const EventForm = () => {
     }
   };
 
+  const { resolvedConfig, normalizedEditData } = useOrderCountForm(
+    eventFormConfig,
+    getAllEvents,
+    editData,
+    userRole === "admin"
+  );
+
   return (
     <>
       <FormLayout
-        config={eventFormConfig}
-        editData={editData}
+        config={resolvedConfig}
+        editData={normalizedEditData}
         onSubmit={handleSubmit}
         staticOverrides={{ organizer: organizerName }}
         dateFields={["eventDate", "eventEndDate", "registrationStartDate", "registrationEndDate"]}

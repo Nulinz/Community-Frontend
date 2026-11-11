@@ -6,6 +6,7 @@ import AppliedListSection from './AppliedListSection';
 import AttendanceSection from './AttendanceSection';
 import CandidateProfileSection from './CandidateProfileSection';
 import PerformanceEvaluationSection from './PerformanceEvaluationSection';
+import OrderCountDisplay from './OrderCountDisplay';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import {
@@ -507,10 +508,13 @@ const JobsProfile = ({ module = 'admin', jobType = 'Internship' }) => {
                     {internship.jobTitle || '-'}
                   </h1>
                   {!isAttendanceView && (
-                    <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12px] font-semibold ${statusIsActive ? 'bg-[#E6F8EE] text-[#23A55A]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>
-                      <span className={`w-2 h-2 rounded-full ${statusIsActive ? 'bg-[#23A55A]' : 'bg-[#64748B]'}`} />
-                      {statusLabel}
-                    </span>
+                    <>
+                      <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12px] font-semibold ${statusIsActive ? 'bg-[#E6F8EE] text-[#23A55A]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>
+                        <span className={`w-2 h-2 rounded-full ${statusIsActive ? 'bg-[#23A55A]' : 'bg-[#64748B]'}`} />
+                        {statusLabel}
+                      </span>
+                      <OrderCountDisplay orderCount={internship.order_count} variant="badge" />
+                    </>
                   )}
                 </div>
                 <p className="font-jakarta font-semibold text-[16px] text-secondary">{internship.companyName || '-'}</p>
@@ -521,6 +525,13 @@ const JobsProfile = ({ module = 'admin', jobType = 'Internship' }) => {
                     <p className="font-jakarta font-medium text-[14px] text-[#344054]">
                       {internship.totalOpenings ?? 0} Openings
                     </p>
+                    {isJob && (
+                      <p className="font-jakarta font-medium text-[14px] text-[#344054]">
+                        Experience: {internship.experienceFrom === 0 && internship.experienceTo === 0
+                          ? "Fresher"
+                          : `${internship.experienceFrom ?? 0} - ${internship.experienceTo ?? 0} Years`}
+                      </p>
+                    )}
                     <p className="font-jakarta font-medium text-[14px] text-[#344054]">
                       {formatSalary(internship)}
                     </p>
@@ -551,8 +562,8 @@ const JobsProfile = ({ module = 'admin', jobType = 'Internship' }) => {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full xl:w-auto">
-                <div className="rounded-[18px] bg-[linear-gradient(119.97deg,_#171717_0%,_#171717_100%)] text-white p-4 md:p-5 min-h-[100px] md:min-h-[130px] flex flex-col justify-center sm:min-w-[150px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr gap-4 w-full xl:w-auto">
+                <div className="rounded-[18px] bg-[linear-gradient(119.97deg,_#171717_0%,_#171717_100%)] text-white p-4 md:p-5 min-h-[100px] md:min-h-[130px] flex flex-col justify-center sm:min-w-[140px]">
                   <p className="uppercase tracking-[1px] text-[10px] md:text-[11px] font-bold mb-3">Total Openings</p>
                   <p className="text-[28px] md:text-[40px] leading-none font-bold">{internship.totalOpenings ?? 0}</p>
                 </div>
@@ -702,6 +713,28 @@ const JobsProfile = ({ module = 'admin', jobType = 'Internship' }) => {
             )}
             {jobCategory.length > 0 && (
               <TextCard title="Job Category / Department" text={jobCategory} />
+            )}
+            {internship?.externalRegistrationLink && (
+              <div className="bg-white rounded-[22px] border border-blue-200 bg-blue-50/20 shadow-sm p-5 md:p-6 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-[16px] md:text-[18px] font-bold text-primary mb-2">
+                    External Application Link
+                  </h3>
+                  <p className="text-[14px] font-semibold font-mono bg-white px-3 py-2 rounded-lg text-secondary break-all select-all">
+                    {internship.externalRegistrationLink}
+                  </p>
+                </div>
+                {/* <div className="mt-4">
+                  <a
+                    href={internship.externalRegistrationLink.startsWith('http') ? internship.externalRegistrationLink : `https://${internship.externalRegistrationLink}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#171717] hover:bg-black text-white text-xs font-semibold rounded-xl transition-all shadow-xs"
+                  >
+                    Open Link ↗
+                  </a>
+                </div> */}
+              </div>
             )}
             {domain.length > 0 && (
               <TextCard title="Domain" text={domain} />

@@ -33,7 +33,7 @@ const Partners = () => {
   const [selectedCompany, setSelectedCompany] = useState(null);
 
   useEffect(() => {
-    setTitle("Partners");
+    setTitle("Companies");
     fetchCompanies();
   }, []);
 
@@ -346,7 +346,7 @@ const Partners = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              {/* <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 shrink-0">
                   <Phone size={15} />
                 </div>
@@ -356,9 +356,9 @@ const Partners = () => {
                     {selectedCompany.phone || "—"}
                   </p>
                 </div>
-              </div>
+              </div> */}
 
-              {selectedCompany.contactPersonName && (
+              {/* {selectedCompany.contactPersonName && (
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 shrink-0">
                     <User size={15} />
@@ -370,7 +370,7 @@ const Partners = () => {
                     </p>
                   </div>
                 </div>
-              )}
+              )} */}
 
               {selectedCompany.employees && (
                 <div className="flex items-center gap-2.5">

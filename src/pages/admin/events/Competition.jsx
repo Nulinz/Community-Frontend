@@ -217,6 +217,7 @@ const Competition = () => {
         showAddButton={true}
         addButtonLabel="Add Competition"
         addButtonIcon={<Plus size={18} />}
+        addButtonDisabled={user?.role === "company" && user?.details_comp === false}
         onAdd={() => navigate(dynamicPath("competition-form"))}
         showPagination={true}
         currentPage={currentPage}

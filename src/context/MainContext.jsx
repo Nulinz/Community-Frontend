@@ -51,32 +51,33 @@ const dynamicPath = useCallback((path = "") => {
     }
   };
 
-  const fetchCurrentUser = async () => {
+  const fetchCurrentUser = async ({ silent = false } = {}) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
       setUser(null);
       setAuthError(null);
-      setIsHomeLoading(false);
+      if (!silent) setIsHomeLoading(false);
       return;
     }
  
     try {
-      setIsHomeLoading(true);
+      if (!silent) setIsHomeLoading(true);
       setAuthError(null);
 
       const res = await getCurrentUser();
       if(res?.status){
         setIsAuthenticated(true)
-        setUser(res?.data?.user)
-
+        const userData = res?.data?.user || {};
+        const details_comp = res?.data?.details_comp ?? userData?.details_comp ?? false;
+        setUser({ ...userData, details_comp })
       }
     } catch (error) {
       localStorage.removeItem("token");
       setUser(null);
       setAuthError(null);
     } finally {
-      setIsHomeLoading(false);
+      if (!silent) setIsHomeLoading(false);
     }
   };
 
