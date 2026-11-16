@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
     MapPin, Briefcase, CalendarDays, Clock, Plus, X, Upload, Loader2, SquarePen,
-    IndianRupee, QrCode, Trash2
+    IndianRupee, QrCode, Trash2, FileText, ExternalLink
 } from 'lucide-react';
 import { calculateEventDuration } from '../utils/dateTimeValidation';
 import AppliedListSection from '../common/AppliedListSection';
@@ -586,6 +586,32 @@ const EventProfile = () => {
                                 <p className="text-secondary text-sm leading-relaxed whitespace-pre-wrap break-words">{event.description || "—"}</p>
                             </InfoCard>
                         </div>
+
+                        {/* Section 4.5: Rules */}
+                        {event.rulesUrl && (
+                            <InfoCard title="Rules" className="max-w-2xl h-auto">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border-2 border-gray-200 rounded-[14px]">
+                                    <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                                        <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                                            <FileText size={24} className="text-secondary" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-[16px] font-semibold text-[#1a1a1a]">Rules Link</p>
+                                            <p className="text-xs text-secondary truncate max-w-xs sm:max-w-md">{event.rulesUrl}</p>
+                                        </div>
+                                    </div>
+                                    <a
+                                        href={event.rulesUrl.startsWith("http") ? event.rulesUrl : `https://${event.rulesUrl}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-secondary hover:text-[#171717] transition-colors shrink-0"
+                                        title="Open rules URL"
+                                    >
+                                        <ExternalLink size={24} />
+                                    </a>
+                                </div>
+                            </InfoCard>
+                        )}
 
                         {/* Section 5: Certificate Information */}
                         {event.certificateAvailability === "Yes" && (

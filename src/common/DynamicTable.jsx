@@ -29,9 +29,10 @@ const DynamicTable = ({
   currentPage = 1,
   pageSize = 10,
   onPageChange,
-  plain = false
+  plain = false,
+  extraActions = null,
 }) => {
-  const hasActionBar = showSearch || filters.length > 0 || showAddButton || showExportButton;
+  const hasActionBar = showSearch || filters.length > 0 || showAddButton || showExportButton || Boolean(extraActions);
 
   // Internal Pagination Logic: Automatically slices to 10 rows per page if showPagination is true
   const totalItems = dataSource.length;
@@ -127,6 +128,8 @@ const DynamicTable = ({
                 {exportButtonLabel}
               </button>
             )}
+
+            {extraActions}
           </div>
         </div>
       )}

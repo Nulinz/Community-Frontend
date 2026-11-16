@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { createCompetition, getAllCompetitions } from "../services/admin/adminServices";
@@ -17,7 +17,7 @@ import PayoutNoticeModal from "./PayoutNoticeModal";
 
 const departments = [
   "All",
-  "CS",
+  "CSE",
   "IT",
   "ECE",
   "EEE",
@@ -264,7 +264,7 @@ const competitionFormConfig = [
     type: "static",
     showWhen: { field: "registrationType", value: "Paid" },
     fields: [
-      { name: "individualFees", label: "Individual Fees", type: "number", min: 0, step: "1", allowDecimals: false },
+      { showWhen: { field: "teamOrIndividualEvent", value: ["Individual", "Both"] }, name: "individualFees", label: "Individual Fees", type: "number", min: 0, step: "1", allowDecimals: false },
       { showWhen: { field: "teamOrIndividualEvent", value: ["Team", "Both"] }, name: "teamFees", label: "Team Fees", type: "number", min: 0, step: "1", allowDecimals: false },
       { name: "lateFees", label: "Late Fees", type: "number", min: 0, step: "1", allowDecimals: false },
       {
@@ -323,7 +323,28 @@ const competitionFormConfig = [
     type: "static",
     fields: [
       { name: "ruleBook", label: "Rule Book", type: "file", required: false },
-      { name: "additionalRules", label: "Additional Rules", type: "text", required: false },
+      { name: "rulesUrl", label: "Rules Link / URL", type: "text", placeholder: "e.g. https://drive.google.com/...", required: false },
+    ],
+  },
+  {
+    title: "Additional Rules",
+    subtitle: "Optionally add rules or guidelines as individual points",
+    type: "dynamic",
+    key: "additionalRules",
+    payloadKey: "additionalRules",
+    itemLabel: "Rule",
+    initialRows: 0,
+    onlyFirstRowRequired: false,
+    fields: [
+      {
+        name: "rule",
+        payloadKey: "additionalRules",
+        label: "Rule / Guideline",
+        type: "text",
+        placeholder: "e.g. Participants must bring valid college ID card",
+        colSpan: "md:col-span-11",
+        required: true,
+      },
     ],
   },
   {
@@ -440,10 +461,26 @@ const CompetitionForm = () => {
     }
   };
 
+  // Normalize legacy string or array rules for dynamic FormLayout rows
+  const sanitizedEditData = useMemo(() => {
+    if (!editData) return editData;
+    let rules = editData.additionalRules;
+    if (typeof rules === "string") {
+      rules = rules
+        .split(/\r?\n/)
+        .map((r) => r.replace(/^[\s\-•*]+/, "").trim())
+        .filter(Boolean);
+    }
+    return {
+      ...editData,
+      additionalRules: Array.isArray(rules) ? rules : [],
+    };
+  }, [editData]);
+
   const { resolvedConfig, normalizedEditData } = useOrderCountForm(
     competitionFormConfig,
     getAllCompetitions,
-    editData,
+    sanitizedEditData,
     userRole === "admin"
   );
 

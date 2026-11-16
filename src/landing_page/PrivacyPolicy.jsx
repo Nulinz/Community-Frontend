@@ -323,17 +323,24 @@ const PrivacyPolicy = () => {
                                         <p className="text-slate-600 text-xs sm:text-sm mt-1.5 italic">
                                             Users should provide only information they are authorised to share.
                                         </p>
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                            Where users submit information or materials relating to a company or another person, they should ensure that they have the necessary authority or lawful basis to do so. GradEnvy may process relevant submission and source information to review the content and respond to complaints.
+                                        </p>
                                     </div>
 
                                     <div>
                                         <h3 className="font-bold text-slate-900 text-sm">3.3. Company, college and representative information</h3>
-                                        <p className="text-slate-600 text-xs sm:text-sm mt-1">For organisations and their representatives, we may collect:</p>
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                            Company profiles may be created by registered GradEnvy users or by company representatives through the designated company registration process. GradEnvy initiates the verification process and may collect and use information about the profile creator, the organisation and the claimed representative to check the organisation's legal or business identity, relevant business information and the representative's authority. Completion may require the company or its authorised representative to provide requested information, documents and cooperation. A verification badge is displayed only after the applicable checks and required company-side steps are completed. If the company does not respond or provide the required material, the profile may remain unverified. The absence of a badge does not, by itself, mean that the organisation is fake or illegitimate.
+                                        </p>
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-2">For companies, organisations, profile creators and their representatives, we may collect:</p>
                                         <ul className="space-y-1 pl-5 text-xs sm:text-sm text-slate-600 list-disc mt-1">
                                             <li>Organisation name and business contact details.</li>
                                             <li>Official email address and phone number.</li>
                                             <li>Job, internship, project and event information.</li>
                                             <li>Representative names, designations and authorisation details.</li>
                                             <li>Information required to verify an organisation or listing.</li>
+                                            <li>Information submitted by users when creating or updating company profiles, including company names, business descriptions, logos, website links and other profile materials; information about the person submitting or managing the profile; and information or documents reasonably required to review reports, verify business identity or assess a representative's authority.</li>
                                         </ul>
                                     </div>
 
@@ -369,7 +376,10 @@ const PrivacyPolicy = () => {
                                     <div>
                                         <h3 className="font-bold text-slate-900 text-sm">3.6. Communications and user-submitted content</h3>
                                         <p className="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
-                                            We may process information contained in support messages, feedback, reports, resumes, profiles, job listings, projects, event listings and other material users submit to the platform. Please avoid submitting confidential information or another person's personal data unless necessary and authorised.
+                                            We may process information contained in support messages, feedback, complaints and reports, resumes, user profiles, independently created company profiles, company logos and descriptions, job listings, projects, event listings, source links and other material users submit to the platform.
+                                        </p>
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                            Please avoid submitting confidential information or another person's personal data unless necessary and authorised.
                                         </p>
                                     </div>
 
@@ -396,6 +406,7 @@ const PrivacyPolicy = () => {
                                     <li>Processing Pro subscriptions, verifying payments and administering refunds.</li>
                                     <li>Responding to support requests, complaints and privacy enquiries.</li>
                                     <li>Verifying accounts, organisations, listings, eligibility and parental consent where necessary.</li>
+                                    <li>Reviewing company profiles and opportunity listings, initiating and administering company verification, checking business identity and representative authority, processing information and documents supplied for verification, investigating reports of unauthorised or inaccurate content, and correcting, restricting or removing content where appropriate.</li>
                                     <li>Detecting fraud, preventing abuse, maintaining security and enforcing platform rules.</li>
                                     <li>Maintaining required records, meeting legal obligations and responding to lawful requests.</li>
                                     <li>Understanding platform performance, diagnosing technical issues and improving functionality.</li>
@@ -462,8 +473,11 @@ const PrivacyPolicy = () => {
 
                                     <div>
                                         <h3 className="font-bold text-slate-900 text-sm">7.2. Employers and opportunity providers</h3>
-                                        <p className="text-slate-600 text-xs sm:text-sm mt-0.5">
-                                            Relevant candidate information may be shared with employers, recruiters, companies, colleges, project providers or event organisers when necessary for a requested application, opportunity, registration or interaction, and where authorised and lawful. Users should understand that information they choose to submit for an application or publish in a profile may be visible to the relevant recipient.
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-0.5 leading-relaxed">
+                                            Relevant candidate information may be shared with employers, recruiters, companies, colleges, project providers or event organisers when necessary for a requested application, opportunity, registration or interaction, and where authorised and lawful. For applications submitted through GradEnvy to companies displaying a verification badge, relevant application information may be made available to the company to facilitate the application and related status communications. For opportunities that redirect users to an external careers page or application service, information submitted after redirection is generally collected and processed by that external provider under its own privacy practices. GradEnvy does not control the external provider's independent collection, use or handling of information after redirection, subject to any responsibilities GradEnvy has under applicable law.
+                                        </p>
+                                        <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                            Users should understand that information they choose to submit for an application or publish in a profile may be visible to the relevant recipient.
                                         </p>
                                     </div>
 
@@ -617,7 +631,7 @@ const PrivacyPolicy = () => {
                                     15. THIRD-PARTY LINKS AND SERVICES
                                 </h2>
                                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                                    The platform may link to third-party websites, services, event pages or external applications. These services may have separate privacy practices and terms.
+                                    The platform may link to third-party websites, company careers pages, services, event pages or external application services. When a user follows an external application link, the third-party website or service may collect personal data directly from the user under its own privacy policy and terms. GradEnvy does not control the independent data practices of those external services.
                                 </p>
                                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                     Users should review the applicable third-party notices before sharing information. This section does not exclude any responsibility GradEnvy has under applicable law for its own conduct or disclosures.

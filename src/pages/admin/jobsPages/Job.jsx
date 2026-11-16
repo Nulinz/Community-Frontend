@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, UploadCloud } from 'lucide-react';
 import DynamicTable from '../../../common/DynamicTable';
 import DeleteConfirmModal from '../../../common/DeleteConfirmModal';
+import BulkUploadModal from '../../../common/BulkUploadModal';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { getAllJobs } from '../../../services/admin/adminServices';
@@ -25,6 +26,7 @@ const Job = ({ module = 'admin' }) => {
     const [activeTab, setActiveTab] = useState("community");
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [isBulkUploadOpen, setIsBulkUploadOpen] = useState(false);
     const navigate = useNavigate();
     const { setTitle } = useTitle();
     const { user } = useMain();
@@ -75,7 +77,7 @@ const Job = ({ module = 'admin' }) => {
                     : (item?.experienceFrom !== undefined && item?.experienceTo !== undefined
                         ? `${item.experienceFrom} - ${item.experienceTo} Yrs`
                         : (item?.experience ? `${item.experience}` : '-')),
-                salary: item?.salary ? `Rs ${item.salary}` : 'Rs 0',
+                salary: item?.salary ? `Rs ${item.salary} LPA` : 'Rs 0 LPA',
                 location: item?.location || '-',
                 applied: item?.appliedCount || 0,
                 status: item?.isActive ? 'active' : 'inactive',
@@ -221,6 +223,17 @@ const Job = ({ module = 'admin' }) => {
                 addButtonIcon={<Plus size={18} />}
                 addButtonDisabled={user?.role === "company" && user?.details_comp === false}
                 onAdd={() => navigate(`/${module}/jobs/job-form`)}
+                extraActions={
+                    <button
+                        type="button"
+                        onClick={() => setIsBulkUploadOpen(true)}
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 transition-all cursor-pointer shadow-xs active:scale-95"
+                        title="Bulk Upload Jobs via Excel/CSV"
+                    >
+                        <UploadCloud size={17} />
+                        Bulk Upload
+                    </button>
+                }
                 showPagination={true}
                 currentPage={currentPage}
                 pageSize={10}
@@ -239,6 +252,19 @@ const Job = ({ module = 'admin' }) => {
                 title="Delete Job"
                 itemName={deleteTarget?.jobTitle}
                 isSubmitting={isDeleting}
+            />
+
+            {/* Reusable Bulk Upload Modal */}
+            <BulkUploadModal
+                isOpen={isBulkUploadOpen}
+                onClose={() => setIsBulkUploadOpen(false)}
+                title="Bulk Upload Jobs"
+                subtitle="Import multiple jobs via Excel"
+                templateFileName="Job_Bulk_Upload_Template.csv"
+                apiEndpoint="/job/bulk-upload"
+                onSuccess={() => {
+                    fetchJobs(activeTab);
+                }}
             />
         </div>
     );

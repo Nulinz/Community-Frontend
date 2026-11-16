@@ -2,7 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
     MapPin, Briefcase, CalendarDays, Clock, Download, Plus, X, Upload, Loader2, SquarePen,
-    DollarSign, IndianRupee, QrCode, Trash2
+    DollarSign, IndianRupee, QrCode, Trash2, ExternalLink,
+    FileText
 } from 'lucide-react';
 import { calculateEventDuration } from '../utils/dateTimeValidation';
 import { assets } from '../assets/assets';
@@ -406,17 +407,17 @@ const CompetitionProfile = () => {
                                         <DataItem label="GST" value={competition.gst || 'No'} />
                                         {String(competition.gst || '').trim().toLowerCase() === 'yes' && (
                                             <>
-                                                <DataItem 
-                                                    label="GST Percentage" 
-                                                    value={competition.gstPercentage !== undefined && competition.gstPercentage !== null 
+                                                <DataItem
+                                                    label="GST Percentage"
+                                                    value={competition.gstPercentage !== undefined && competition.gstPercentage !== null
                                                         ? (String(competition.gstPercentage).includes('%') ? competition.gstPercentage : `${competition.gstPercentage}%`)
-                                                        : (competition.gstPercent ? `${competition.gstPercent}%` : '-')} 
+                                                        : (competition.gstPercent ? `${competition.gstPercent}%` : '-')}
                                                 />
-                                                <DataItem 
-                                                    label="GST Amount" 
-                                                    value={`₹${competition.gstAmount !== undefined && competition.gstAmount !== null 
-                                                        ? competition.gstAmount 
-                                                        : Math.round(((Number(competition.individualFees) || Number(competition.teamFees) || 0) * (Number(String(competition.gstPercentage || competition.gstPercent || 0).replace('%', '')) / 100)) * 100) / 100}`} 
+                                                <DataItem
+                                                    label="GST Amount"
+                                                    value={`₹${competition.gstAmount !== undefined && competition.gstAmount !== null
+                                                        ? competition.gstAmount
+                                                        : Math.round(((Number(competition.individualFees) || Number(competition.teamFees) || 0) * (Number(String(competition.gstPercentage || competition.gstPercent || 0).replace('%', '')) / 100)) * 100) / 100}`}
                                                 />
                                             </>
                                         )}
@@ -603,9 +604,18 @@ const CompetitionProfile = () => {
                             </div>
                         </div>
 
-                        <InfoCard title="Rule" className="max-w-2xl">
+                        <InfoCard title="Rules" className="max-w-2xl">
                             <div className="space-y-6">
-                                {competition.additionalRules && (
+                                {Array.isArray(competition.additionalRules) && competition.additionalRules.length > 0 && (
+                                    <ul className="list-disc pl-5 space-y-2 text-[13px] sm:text-[14px] font-medium leading-relaxed tracking-normal text-secondary">
+                                        {competition.additionalRules.map((rule, idx) => (
+                                            <li key={idx} className="pl-1">
+                                                {rule}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                                {!Array.isArray(competition.additionalRules) && competition.additionalRules && (
                                     <p className="text-[13px] sm:text-[14px] font-medium leading-relaxed tracking-normal text-secondary whitespace-pre-wrap">
                                         {competition.additionalRules}
                                     </p>
@@ -628,7 +638,29 @@ const CompetitionProfile = () => {
                                         </a>
                                     </div>
                                 )}
-                                {!competition.additionalRules && !competition.ruleBook && (
+                                {competition.rulesUrl && (
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border-2 border-gray-200 rounded-[14px]">
+                                        <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                                            <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                                                <  FileText size={24} className="text-secondaoc" />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="text-[16px] font-semibold text-[#1a1a1a]">Rules Link</p>
+                                                <p className="text-xs text-secondary truncate max-w-xs sm:max-w-md">{competition.rulesUrl}</p>
+                                            </div>
+                                        </div>
+                                        <a
+                                            href={competition.rulesUrl.startsWith("http") ? competition.rulesUrl : `https://${competition.rulesUrl}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-secondary hover:text-[#171717] transition-colors shrink-0"
+                                            title="Open rules URL"
+                                        >
+                                            <ExternalLink size={24} />
+                                        </a>
+                                    </div>
+                                )}
+                                {(!competition.additionalRules || (Array.isArray(competition.additionalRules) && competition.additionalRules.length === 0)) && !competition.ruleBook && !competition.rulesUrl && (
                                     <p className="text-secondary text-sm">No rules specified.</p>
                                 )}
                             </div>

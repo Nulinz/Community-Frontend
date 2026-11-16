@@ -45,6 +45,14 @@ export const isConditionMet = (condition, data) => {
   if (!condition) return true;
   const { field: watchField, value } = condition;
   const currentVal = data?.[watchField];
+
+  // If the target field is an array (e.g. multiselect domains):
+  if (Array.isArray(currentVal)) {
+    return Array.isArray(value)
+      ? value.some((v) => currentVal.includes(v))
+      : currentVal.includes(value);
+  }
+
   return Array.isArray(value) ? value.includes(currentVal) : currentVal === value;
 };
 
@@ -1987,25 +1995,11 @@ const FormLayout = ({
     }
 
     for (const section of config) {
-      if (section.showWhen) {
-        const { field: watchField, value } = section.showWhen;
-        const currentValue = staticData[watchField];
-        const isHidden = Array.isArray(value)
-          ? !value.includes(currentValue)
-          : currentValue !== value;
-        if (isHidden) continue;
-      }
+      if (section.showWhen && !isConditionMet(section.showWhen, staticData)) continue;
 
       if (section.type === "static") {
         for (const field of section.fields) {
-          if (field.showWhen) {
-            const { field: watchField, value } = field.showWhen;
-            const currentValue = staticData[watchField];
-            const isHidden = Array.isArray(value)
-              ? !value.includes(currentValue)
-              : currentValue !== value;
-            if (isHidden) continue;
-          }
+          if (field.showWhen && !isConditionMet(field.showWhen, staticData)) continue;
           const isFieldRequired = isAdmin
             ? ADMIN_MANDATORY_FIELDS.includes(field.name)
             : field.required !== false;
@@ -2235,14 +2229,7 @@ const FormLayout = ({
                 {section.type === "static" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
                     {section.fields
-                      .filter((field) => {
-                        if (!field.showWhen) return true;
-                        const { field: watchField, value } = field.showWhen;
-                        const currentValue = staticData[watchField];
-                        return Array.isArray(value)
-                          ? value.includes(currentValue)
-                          : currentValue === value;
-                      })
+                      .filter((field) => isConditionMet(field.showWhen, staticData))
                       .map((field, fieldIndex) => (
                         <div key={fieldIndex} className={`${field.span === 2 ? "md:col-span-2" : ""} min-w-0 flex flex-col justify-start`}>
                           <Label

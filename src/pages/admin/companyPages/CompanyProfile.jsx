@@ -345,7 +345,7 @@ const CompanyProfile = ({ module }) => {
                   <OrderCountDisplay orderCount={company.order_count} variant="badge" />
                 </div>
                 <p className="text-[14px] text-secondary">
-                  <span className='text-[16px] font-semibold'>{company.companyTagLine} .</span> {company.city}, {company.state}
+                  <span className='text-[16px] font-semibold'>{company.companyTagLine} </span> {company.city}, {company.state}
                 </p>
                 <p className="text-[14px] text-secondary font-medium flex flex-wrap items-center gap-2">
                   <span className='text-[16px] font-semibold'>Year Founded: {company.yearFounded ? (String(company.yearFounded).match(/\b\d{4}\b/)?.[0] || company.yearFounded) : 'N/A'}</span>

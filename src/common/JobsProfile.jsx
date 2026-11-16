@@ -533,7 +533,7 @@ const JobsProfile = ({ module = 'admin', jobType = 'Internship' }) => {
                       </p>
                     )}
                     <p className="font-jakarta font-medium text-[14px] text-[#344054]">
-                      {formatSalary(internship)}
+                      {formatSalary(internship)} LPA
                     </p>
                   </>
                 )}

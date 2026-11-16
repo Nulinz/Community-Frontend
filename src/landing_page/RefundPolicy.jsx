@@ -140,6 +140,9 @@ const RefundPolicy = ({ showLayout = true }) => {
       {/* Body Card Section */}
       <section className="legal-body">
         <div className="legal-card">
+          <h2>
+            <span className="feature-dot"></span> 1. Introduction
+          </h2>
           <p>
             This Return and Refund Policy explains the conditions under which refunds may be requested for GradEnvy Pro subscriptions and other paid services offered through the GradEnvy platform.
           </p>
@@ -168,6 +171,9 @@ const RefundPolicy = ({ showLayout = true }) => {
           </ul>
           <p>
             The subscription provides access to the applicable Pro features during the stated period. Separately priced events, third-party services and other independently charged offerings are not included unless expressly stated.
+          </p>
+          <p>
+            Job and internship listings from companies that have not completed GradEnvy's verification process are available through free platform access. Designated job and internship listings from companies displaying a GradEnvy verification badge may be included in GradEnvy Pro, as described at the time of purchase. Applications may be submitted through GradEnvy or through an external company careers page or third-party application service. The applicable application-support arrangements may differ depending on the listing and application method, as described in the Terms and Conditions.
           </p>
 
           <h2>
@@ -231,7 +237,7 @@ const RefundPolicy = ({ showLayout = true }) => {
             <li>A user does not use the subscription or access the available features.</li>
             <li>A user does not receive a job, internship, freelance assignment, project, interview or selection.</li>
             <li>A user does not achieve a particular career outcome.</li>
-            <li>A user is unable to access a third-party opportunity because of that provider's eligibility requirements.</li>
+            <li>A user is unable to access a third-party opportunity because of that provider's eligibility requirements, external application process, decision or service availability.</li>
             <li>A user chooses not to participate in an event or activity.</li>
           </ul>
           <p>
@@ -245,10 +251,10 @@ const RefundPolicy = ({ showLayout = true }) => {
             Events may be organised by GradEnvy, companies, colleges, institutions or third-party organisers. Event registrations, tickets, workshops and other paid services may carry separate charges.
           </p>
           <ul>
-            <li>The applicable event listing or organiser's published cancellation and refund terms will be considered for event-related requests.</li>
-            <li>Where an organiser cancels an event, materially changes its arrangements, or cannot provide the paid event service, refunds or alternative remedies will be handled in accordance with the applicable event terms and law.</li>
-            <li>Where a third-party organiser collects payment directly, the user may need to contact that organiser for the relevant transaction. GradEnvy will provide reasonable assistance where appropriate, without excluding any responsibility imposed on GradEnvy by law.</li>
-            <li>Purchasing GradEnvy Pro does not automatically entitle the subscriber to a refund of separately purchased event fees.</li>
+            <li><strong>6.1.</strong> The applicable event listing or organiser's published cancellation and refund terms will be considered for event-related requests.</li>
+            <li><strong>6.2.</strong> Where an organiser cancels an event, materially changes its arrangements, or cannot provide the paid event service, refunds or alternative remedies will be handled in accordance with the applicable event terms and law.</li>
+            <li><strong>6.3.</strong> Where a third-party organiser collects payment directly, the user may need to contact that organiser for the relevant transaction. GradEnvy will provide reasonable assistance where appropriate, without excluding any responsibility imposed on GradEnvy by law.</li>
+            <li><strong>6.4.</strong> Purchasing GradEnvy Pro does not automatically entitle the subscriber to a refund of separately purchased event fees.</li>
           </ul>
 
           <h2>

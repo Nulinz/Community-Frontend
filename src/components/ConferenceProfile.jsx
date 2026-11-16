@@ -2,7 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
     MapPin, Briefcase, CalendarDays, Clock, Download, Plus, X, Upload, Loader2, SquarePen,
-    IndianRupee, QrCode, Trash2
+    IndianRupee, QrCode, Trash2, ExternalLink,
+    FileText
 } from 'lucide-react';
 import { calculateEventDuration } from '../utils/dateTimeValidation';
 import { assets } from '../assets/assets';
@@ -549,6 +550,31 @@ const ConferenceProfile = () => {
                                 <p className="text-secondary text-sm leading-relaxed whitespace-pre-wrap">{conference.description}</p>
                             </InfoCard>
                         </div>
+
+                        {conference.rulesUrl && (
+                            <InfoCard title="Rules" className="max-w-2xl h-auto">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border-2 border-gray-200 rounded-[14px]">
+                                    <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                                        <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                                            <FileText size={24} className="text-secondary" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-[16px] font-semibold text-[#1a1a1a]">Rules Link</p>
+                                            <p className="text-xs text-secondary truncate max-w-xs sm:max-w-md">{conference.rulesUrl}</p>
+                                        </div>
+                                    </div>
+                                    <a
+                                        href={conference.rulesUrl.startsWith("http") ? conference.rulesUrl : `https://${conference.rulesUrl}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-secondary hover:text-[#171717] transition-colors shrink-0"
+                                        title="Open rules URL"
+                                    >
+                                        <ExternalLink size={24} />
+                                    </a>
+                                </div>
+                            </InfoCard>
+                        )}
 
                         <div className="md:col-span-2 xl:col-span-3 bg-white p-5 sm:p-6 lg:p-7 rounded-[20px] md:rounded-[24px] shadow-sm border border-gray-100">
                             <h3 className="text-[18px] sm:text-[20px] font-bold text-[#1a1a1a] mb-5 sm:mb-6">Post</h3>

@@ -16,7 +16,7 @@ import PayoutNoticeModal from "./PayoutNoticeModal";
 
 const departments = [
   "All",
-  "CS",
+  "CSE",
   "IT",
   "ECE",
   "EEE",
@@ -276,6 +276,20 @@ const seminarFormConfig = [
         allowDecimals: false,
         placeholder: "e.g. 500",
         colSpan: "md:col-span-4",
+      },
+    ],
+  },
+  {
+    title: "Rules",
+    type: "static",
+    fields: [
+      {
+        name: "rulesUrl",
+        label: "Rules Link / URL",
+        type: "text",
+        placeholder: "e.g. https://drive.google.com/... or guidelines doc link",
+        required: false,
+        span: 2,
       },
     ],
   },

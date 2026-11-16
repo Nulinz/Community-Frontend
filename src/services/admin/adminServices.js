@@ -637,3 +637,23 @@ export const toggleInfluencerStatus = async (id) => {
   }
 };
 
+// Job Bulk upload
+export const bulkUploadJobs = async (formData) => {
+  try {
+    const response = await API.post("/job/bulk-upload", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw (
+      error.response?.data || {
+        status: false,
+        message: error.message,
+      }
+    );
+  }
+};
+
+

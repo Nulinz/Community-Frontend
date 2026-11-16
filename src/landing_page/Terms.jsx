@@ -199,6 +199,12 @@ const Terms = ({ showLayout = true }) => {
             Features may vary by account type, subscription status, device, location, availability and applicable eligibility requirements.
           </p>
           <p>
+            Company profiles and opportunity listings may be created or submitted by registered GradEnvy users or by company representatives through the designated company registration process. GradEnvy initiates the verification process for companies and takes the necessary steps to check the organisation's legal or business identity, relevant business information and the authority of its representative. Completion of the process may require the company or its authorised representative to provide requested information, documents and cooperation. If the company does not respond, provide the required material or complete the necessary steps, the profile may remain unverified until the process is completed.
+          </p>
+          <p>
+            A GradEnvy verification badge is displayed only after GradEnvy has completed the applicable checks of the organisation's legal or business identity, relevant business information and the authority of its representative, and the company has completed the required verification steps. The absence of a verification badge means that the verification process has not been completed. This may be because the company has not responded or has not provided the information, documents or cooperation required to complete the process. The absence of a badge does not, by itself, mean that the organisation is fake or illegitimate.
+          </p>
+          <p>
             GradEnvy is primarily a platform for discovery, access and connection. Unless expressly agreed in a separate written agreement, GradEnvy does not guarantee employment, internship selection, project awards, freelance earnings, admissions, event outcomes or any particular career result.
           </p>
 
@@ -207,7 +213,13 @@ const Terms = ({ showLayout = true }) => {
           </h2>
           <h3 className="font-bold text-slate-800 text-sm mt-3 mb-1">4.1. Free version</h3>
           <p>
-            Users may access selected basic features without purchasing a subscription. These may include exploring events, Career Wallet, AI Stations, resume-building functionality and other basic platform features. Free access may be subject to reasonable usage limits, feature availability and changes notified in accordance with applicable law.
+            Users may access selected basic features without purchasing a subscription. These may include exploring events, Career Wallet, AI Stations, resume-building functionality and other basic platform features.
+          </p>
+          <p>
+            Job and internship listings from companies that have not completed GradEnvy's verification process are made available through free platform access. Access to designated job and internship listings from companies displaying a GradEnvy verification badge may be included in GradEnvy Pro, subject to the subscription features displayed at the time of purchase.
+          </p>
+          <p>
+            Free access may be subject to reasonable usage limits, feature availability and changes notified in accordance with applicable law.
           </p>
           <h3 className="font-bold text-slate-800 text-sm mt-3 mb-1">4.2. GradEnvy Pro subscription</h3>
           <p>GradEnvy Pro is the paid platform subscription:</p>
@@ -218,7 +230,7 @@ const Terms = ({ showLayout = true }) => {
             <li><strong>Renewal:</strong> No automatic renewal. Users must make a fresh purchase to obtain another subscription period.</li>
           </ul>
           <p>
-            Pro may provide access to additional jobs, internships, exclusive GradEnvy events or event-related access features, freelancing opportunities, and other premium features made available from time to time. The precise features, eligibility conditions and limitations displayed at the time of purchase form part of the applicable subscription offer.
+            Pro may provide access to additional jobs and internships, including opportunities posted by companies displaying a GradEnvy verification badge, exclusive GradEnvy events or event-related access features, freelancing opportunities, and other premium features made available from time to time. The precise features, eligibility conditions and limitations displayed at the time of purchase form part of the applicable subscription offer.
           </p>
           <h3 className="font-bold text-slate-800 text-sm mt-3 mb-1">4.3. Subscription limitations</h3>
           <p>
@@ -236,7 +248,7 @@ const Terms = ({ showLayout = true }) => {
             <span className="feature-dot"></span> 5. Payments and Third-Party Payment Services
           </h2>
           <p>
-            5.1. GradEnvy uses Razorpay as a payment gateway for applicable transactions.
+            5.1. GradEnvy uses Razorpay and Apple pay as a payment gateway for applicable transactions.
           </p>
           <p>
             5.2. Users must provide accurate payment information and complete the applicable payment authorisation process.
@@ -245,7 +257,7 @@ const Terms = ({ showLayout = true }) => {
             5.3. The ₹499 Pro price is inclusive of applicable taxes. No additional subscription tax charge is intended to be added to this displayed price, although separately purchased services may have their own disclosed prices and applicable charges.
           </p>
           <p>
-            5.4. Payment processing may be subject to Razorpay's applicable terms, security procedures and payment methods.
+            5.4. Payment processing may be subject to Apple pay and Razorpay's applicable terms, security procedures and payment methods.
           </p>
           <p>
             5.5. GradEnvy does not require users to disclose payment passwords, PINs or one-time passwords to customer support.
@@ -296,15 +308,20 @@ const Terms = ({ showLayout = true }) => {
             <span className="feature-dot"></span> 8. User-Generated Content and Listings
           </h2>
           <p>
-            Users and authorised organisations may submit job listings, internship opportunities, project descriptions, event details, resumes, professional information and other permitted content.
+            Registered users and company representatives using the designated company registration process may create or submit company profiles, job listings, internship opportunities, project descriptions, event details, resumes, professional information and other permitted content.
+          </p>
+          <h3 className="font-bold text-slate-800 text-sm mt-3 mb-1">Company Profile Claiming and Management</h3>
+          <p>
+            An authorised representative of a company may request to claim or obtain management access to an existing company profile on GradEnvy, including a profile originally created by another registered user. The requesting representative must provide reasonable information and supporting documents to establish the organisation's identity and their authority to act on its behalf. GradEnvy will review the request and may conduct additional verification before approving or declining it. Where a request is approved, GradEnvy may provide appropriate profile management access or take other necessary steps to establish the authorised representative's control of the profile. If multiple persons make competing claims, or if ownership or authority is disputed, GradEnvy may restrict access or take other appropriate action until the matter is reasonably resolved. Approval of a profile claim does not automatically verify every job, internship, project or other listing associated with that profile.
           </p>
           <p>By submitting content, you represent that:</p>
           <ul>
-            <li>You have the right and authority to submit it.</li>
-            <li>It is accurate to the best of your knowledge and does not intentionally mislead others.</li>
-            <li>It does not infringe another person's intellectual property, privacy or other legal rights.</li>
-            <li>It does not contain unlawful, fraudulent, abusive, defamatory, discriminatory or otherwise prohibited material.</li>
-            <li>You have obtained any necessary permission before submitting another person's personal information.</li>
+            <li>a. You have the right and authority to submit it.</li>
+            <li>b. It is accurate to the best of your knowledge and does not intentionally mislead others.</li>
+            <li>c. It does not infringe another person's intellectual property, privacy or other legal rights.</li>
+            <li>d. It does not contain unlawful, fraudulent, abusive, defamatory, discriminatory or otherwise prohibited material.</li>
+            <li>e. You have obtained any necessary permission before submitting another person's personal information.</li>
+            <li>f. Where you submit a company name, logo, trademark, photograph, description or other third-party material, you have the necessary rights, authority, permission or other lawful basis to submit it and permit its display on GradEnvy.</li>
           </ul>
           <p>
             You retain ownership of content that you lawfully own. You grant GradEnvy a limited, non-exclusive permission to host, store, reproduce, display and process that content as reasonably necessary to operate, secure and improve the platform and provide the services you request, subject to the Privacy Policy and applicable law.
@@ -312,12 +329,18 @@ const Terms = ({ showLayout = true }) => {
           <p>
             You must not upload confidential information or another person's personal data unless you have appropriate authority and a lawful basis to do so.
           </p>
+          <p>
+            GradEnvy initiates the applicable verification process and may request information or documents from the company or its representative to assess the organisation's identity, business details and the representative's authority. The company is responsible for responding to reasonable verification requests and providing accurate information and supporting documents. A verification badge will be displayed only when the applicable checks and required company-side steps have been completed.
+          </p>
 
           <h2>
             <span className="feature-dot"></span> 9. Company, College and Employer Responsibilities
           </h2>
           <p>
             Companies, colleges, recruiters and other opportunity providers are responsible for ensuring that their listings, requirements, representations and communications are lawful and accurate.
+          </p>
+          <p>
+            GradEnvy initiates verification for company profiles. The company or its authorised representative must provide the information, documents and cooperation reasonably requested to complete the process. A profile will display a GradEnvy verification badge only after the applicable checks have been successfully completed. If the company does not respond or complete the required steps, the profile will remain unverified until it does so. The absence of a badge does not, by itself, establish that the company is fake or illegitimate.
           </p>
           <p>They must not:</p>
           <ul>
@@ -328,29 +351,38 @@ const Terms = ({ showLayout = true }) => {
             <li>Use the platform for scams, spam, harassment or unauthorised data collection.</li>
           </ul>
           <p>
-            Opportunity providers must handle candidate information only for legitimate, disclosed purposes and in accordance with applicable data-protection law. GradEnvy may review, restrict or remove listings that appear suspicious, unlawful, misleading or inconsistent with these Terms.
+            Opportunity providers must handle candidate information only for legitimate, disclosed purposes and in accordance with applicable data-protection law.
+          </p>
+          <p>
+            GradEnvy may review, restrict or remove listings that appear suspicious, unlawful, misleading or inconsistent with these Terms.
+          </p>
+          <p>
+            A company or its authorised representative may contact GradEnvy if it becomes aware of a profile, listing, logo, description or other company-related material appearing on the platform without its knowledge or authorisation, or if it believes that any such material is inaccurate or infringes its rights. GradEnvy may request reasonable supporting information or proof of authority, review the report and, where appropriate, correct, restrict, suspend or remove the relevant profile or content. GradEnvy will determine the appropriate action based on the information available, the nature of the concern and applicable law, and may also act on its own initiative where reasonably necessary or legally required.
           </p>
 
           <h2>
             <span className="feature-dot"></span> 10. Jobs, Internships and Freelancing
           </h2>
           <p>
-            10.1. GradEnvy may facilitate discovery of opportunities and communication between candidates and opportunity providers.
+            10.1. GradEnvy facilitates the discovery of jobs, internships, projects and freelancing opportunities and may support application-related communication between candidates and opportunity providers.
           </p>
           <p>
-            10.2. The relevant employer or provider generally determines eligibility, shortlisting, interviews, selection, remuneration, contractual terms and the final outcome.
+            10.2. For opportunities posted by companies displaying a GradEnvy verification badge, applications may be submitted through GradEnvy. GradEnvy and the relevant company will work together to facilitate an application-related response or status update to the applicant within 48 hours of the application being submitted.
           </p>
           <p>
-            10.3. GradEnvy does not guarantee selection, employment, internship placement, freelance work, payment by a third party, or project completion.
+            10.3. The 48-hour support described above relates to facilitating an application-related response or status update only. It does not guarantee an interview, shortlisting, selection, offer, employment, internship placement, freelance assignment, payment by a third party or project completion. The relevant employer or provider determines eligibility, shortlisting, interviews, selection, remuneration, contractual terms and the final outcome.
           </p>
           <p>
-            10.4. Users should independently verify an opportunity provider and carefully review any employment, internship, freelance or project agreement before accepting an offer.
+            10.4. Where an opportunity is listed by a company that does not display a GradEnvy verification badge, the application process may take place on the company's external careers page or another external application service. The user will be redirected to that service to complete the application. Such external applications are not covered by the 48-hour application-response support described in clause 10.2. The external company or service is responsible for operating its application process, receiving and processing applications, communicating with applicants and making recruitment or selection decisions. GradEnvy does not control those external processes or the external provider's acts, omissions, requirements or decisions. GradEnvy may provide reasonable assistance with follow-ups where appropriate, but does not undertake the 48-hour response support for these external applications.
           </p>
           <p>
-            10.5. Unless expressly stated otherwise in a separate written agreement, GradEnvy is not the employer, recruitment agent, contracting principal or payment guarantor for transactions between users and third-party opportunity providers.
+            10.5. Users should review the opportunity details, application destination and any employment, internship, freelance or project agreement carefully before submitting information or accepting an offer. External websites and application services may be subject to separate terms and privacy policies.
           </p>
           <p>
-            10.6. Nothing in this section excludes any obligation or liability that GradEnvy may have under applicable law.
+            10.6. For listings from companies that have not completed GradEnvy's verification process, the relevant company or opportunity provider remains responsible for the accuracy and legality of the opportunity information it submits, its communications with applicants, its external application process and any employment, internship, project or freelance arrangement it offers. GradEnvy does not endorse or guarantee an unverified listing merely by displaying it. This does not limit GradEnvy's responsibility for its own platform operations, review or moderation activities, disclosures, or any obligation imposed on it by applicable law.
+          </p>
+          <p>
+            10.7. Unless expressly agreed otherwise, GradEnvy is not the employer, contracting principal or payment guarantor for transactions between users and opportunity providers. Nothing in this section excludes any obligation or liability that GradEnvy may have under applicable law.
           </p>
 
           <h2>
@@ -379,7 +411,16 @@ const Terms = ({ showLayout = true }) => {
             The GradEnvy name, branding, logos, interface, original software, design elements and platform materials are owned by or licensed to the relevant rights holders, subject to applicable law.
           </p>
           <p>
-            Users may access and use the platform for its intended lawful purposes. They must not copy, modify, distribute, reverse-engineer, exploit or commercially reproduce protected platform materials except as permitted by law or with written authorisation. Third-party names, logos, content and trademarks remain the property of their respective owners.
+            Users may access and use the platform for its intended lawful purposes. They must not copy, modify, distribute, reverse-engineer, exploit or commercially reproduce protected platform materials except as permitted by law or with written authorisation.
+          </p>
+          <p>
+            Third-party names, logos, content and trademarks remain the property of their respective owners.
+          </p>
+          <p>
+            The appearance of a third-party company name, logo, trademark or other material on GradEnvy does not, by itself, mean that the organisation has created, approved, authorised or endorsed the profile or listing, or that it has an official relationship with GradEnvy. Uploading or displaying third-party material does not transfer ownership of that material to GradEnvy or the submitting user.
+          </p>
+          <p>
+            A company, rights holder or its authorised representative may contact GradEnvy at <a href="mailto:support@gradenvy.com">support@gradenvy.com</a> to report a company profile, name, logo, trademark, description or other material that they believe has been displayed without their knowledge or authority or infringes their rights. GradEnvy may request reasonable supporting information, review the notice and take appropriate action, including correction, restriction, suspension or removal, in accordance with the information available and applicable law.
           </p>
 
           <h2>
@@ -406,6 +447,9 @@ const Terms = ({ showLayout = true }) => {
           </p>
           <p>
             Where appropriate and practicable, GradEnvy may provide notice and an opportunity to respond. Immediate action may be taken when necessary to protect users, prevent harm, address suspected fraud or comply with law.
+          </p>
+          <p>
+            GradEnvy may review reports concerning company profiles or materials published without a company's knowledge or authority, inaccurate business details, misuse of company names or logos, and potentially infringing or misleading listings. GradEnvy may request supporting documents from the reporting person or the profile creator and may correct, restrict, suspend or remove content or access where appropriate. The handling of a report will depend on the information available, the nature of the concern and applicable legal requirements.
           </p>
           <p>
             Users may request account deletion through the available account controls or by contacting support — see our{" "}

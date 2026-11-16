@@ -63,7 +63,7 @@ const companyFormConfig = [
         name: "companyType",
         label: "Company Type",
         type: "select",
-        options: ["Startup", "Small & Medium Business (SMB/SME)", "MNC", "Agency", "Enterprise", "Non-Profit / NGO", "Government / Public Organization", "Educational Institution", "Research Organization", "Other"],
+        options: ["Startup", "Small & Medium Business (SMB/SME)", "MNC", "Agency", "Enterprise", "Non-Profit / NGO", "Government / Public Organization", "Educational Institution", "Research Organization", "Private Limited(Pvt.Ltd.)", "Public Limited (Ltd.)", "Other"],
       },
       {
         name: "industry",
@@ -95,6 +95,14 @@ const companyFormConfig = [
         ],
       },
       {
+        showWhen: { field: "industry", value: "Other" },
+        name: "otherIndustry",
+        label: "Specify Industry / Sector",
+        type: "text",
+        placeholder: "e.g. Renewable Energy, Nanotechnology",
+        required: true,
+      },
+      {
         name: "domains",
         label: "Domains",
         type: "multiselect",
@@ -102,6 +110,14 @@ const companyFormConfig = [
         options: domainOptions,
         placeholder: "Select domains",
         // required: false,
+      },
+      {
+        showWhen: { field: "domains", value: "Other" },
+        name: "otherDomain",
+        label: "Specify Other Domain",
+        type: "text",
+        placeholder: "e.g. Blockchain & Web3, Quantum Computing",
+        required: true,
       },
       { name: "companyTagLine", label: "Company Tagline", type: "text", required: false },
       {
@@ -348,21 +364,72 @@ const CompanyForm = ({ module }) => {
       });
   }, [isEdit, orderCountOptions, isAdmin, isStrictAdmin]);
 
-  // ✅ Remap email/phone aliases and domain tags from editData before passing to FormLayout
-  const normalizedEditData = editData
-    ? {
+  // ✅ Remap email/phone aliases, domain tags, and custom "Other [industry/domain]" formats from editData
+  const normalizedEditData = useMemo(() => {
+    if (!editData) return undefined;
+
+    const rawIndustry = editData.industry || "";
+    // Detect "Other [Custom Industry]" pattern and extract custom industry text
+    const isOtherCustomIndustry = typeof rawIndustry === "string" && rawIndustry.startsWith("Other [") && rawIndustry.endsWith("]");
+    const customIndustry = isOtherCustomIndustry
+      ? rawIndustry.slice(7, -1).trim()
+      : (rawIndustry === "Other" ? "" : "");
+
+    // Detect "Other [Custom Domain]" in domains multiselect array
+    const rawDomains = Array.isArray(editData.domains)
+      ? editData.domains
+      : (Array.isArray(editData.domain) ? editData.domain : []);
+
+    const otherDomainItem = rawDomains.find(
+      (d) => typeof d === "string" && d.startsWith("Other [") && d.endsWith("]")
+    );
+    const customDomain = otherDomainItem ? otherDomainItem.slice(7, -1).trim() : "";
+    const mappedDomains = rawDomains.map((d) => (d === otherDomainItem ? "Other" : d));
+
+    return {
       ...editData,
+      industry: isOtherCustomIndustry ? "Other" : rawIndustry,
+      otherIndustry: customIndustry,
+      domains: mappedDomains,
+      otherDomain: customDomain,
       order_count: editData.order_count !== null && editData.order_count !== undefined && editData.order_count !== ""
         ? String(editData.order_count)
         : "",
       mailId: editData.mailId || editData.email || "",
       phoneNumber: editData.phoneNumber || editData.phone || "",
-      domains: editData.domains || editData.domain || [],
-    }
-    : undefined;
+    };
+  }, [editData]);
 
-  const handleSubmit = async (formData) => {
+  const handleSubmit = async (formData, payload) => {
     try {
+      // 1. When "Other" is chosen as industry, format it as "Other [<entered value>]"
+      const rawIndustry = payload?.industry || formData.get("industry");
+      const customIndustry = (payload?.otherIndustry || formData.get("otherIndustry") || "").trim();
+
+      if (rawIndustry === "Other" && customIndustry) {
+        formData.set("industry", `Other [${customIndustry}]`);
+      }
+      formData.delete("otherIndustry");
+
+      // 2. When "Other" is selected in domains multiselect, format as "Other [<entered value>]"
+      let selectedDomains = Array.isArray(payload?.domains) ? [...payload.domains] : [];
+      if (!selectedDomains.length && typeof formData.get("domains") === "string") {
+        try {
+          selectedDomains = JSON.parse(formData.get("domains"));
+        } catch (_e) {
+          selectedDomains = [];
+        }
+      }
+      const customDomain = (payload?.otherDomain || formData.get("otherDomain") || "").trim();
+
+      if (selectedDomains.includes("Other") && customDomain) {
+        const updatedDomains = selectedDomains.map((d) =>
+          d === "Other" ? `Other [${customDomain}]` : d
+        );
+        formData.set("domains", JSON.stringify(updatedDomains));
+      }
+      formData.delete("otherDomain");
+
       const res = await createCompany(formData);
 
       // Check API success flag
