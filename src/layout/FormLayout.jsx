@@ -1774,6 +1774,10 @@ const FormLayout = ({
   });
 
 
+  // Tracks individual optional fields deleted by the user within a dynamic row or static section
+  const [removedRowFields, setRemovedRowFields] = useState({});
+  const [removedStaticFields, setRemovedStaticFields] = useState({});
+
   const [dynamicData, setDynamicData] = useState(() => {
     if (editData) {
       const data = {};
@@ -2229,14 +2233,30 @@ const FormLayout = ({
                 {section.type === "static" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
                     {section.fields
-                      .filter((field) => isConditionMet(field.showWhen, staticData))
+                      .filter((field) => isConditionMet(field.showWhen, staticData) && !removedStaticFields[field.name])
                       .map((field, fieldIndex) => (
-                        <div key={fieldIndex} className={`${field.span === 2 ? "md:col-span-2" : ""} min-w-0 flex flex-col justify-start`}>
-                          <Label
-                            text={field.label}
-                            required={isAdmin ? ADMIN_MANDATORY_FIELDS.includes(field.name) : field.required !== false}
-                            onInfoClick={field.name === "externalRegistrationLink" ? () => handleFieldClick(field, null, true) : undefined}
-                          />
+                        <div key={field.name || fieldIndex} className={`${field.span === 2 ? "md:col-span-2" : ""} min-w-0 flex flex-col justify-start`}>
+                          <div className="flex items-center justify-between mb-2">
+                            <Label
+                              text={field.label}
+                              required={isAdmin ? ADMIN_MANDATORY_FIELDS.includes(field.name) : field.required !== false}
+                              className="mb-0"
+                              onInfoClick={field.name === "externalRegistrationLink" ? () => handleFieldClick(field, null, true) : undefined}
+                            />
+                            {field.deletable && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  updateStaticField(field.name, "");
+                                  setRemovedStaticFields((prev) => ({ ...prev, [field.name]: true }));
+                                }}
+                                className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded p-1 transition-colors cursor-pointer"
+                                title={`Delete ${field.label}`}
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            )}
+                          </div>
                           <FormInput
                             field={field}
                             value={staticData[field.name]}
@@ -2301,13 +2321,13 @@ const FormLayout = ({
                         <p className="text-sm text-gray-500 mb-3">
                           No {section.itemLabel ? `${section.itemLabel.toLowerCase()}s` : "items"} added yet.
                         </p>
-                        <button
+                        {/* <button
                           type="button"
                           onClick={() => addRow(section.key)}
                           className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] hover:bg-[#2b2b2b] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer shadow-sm"
                         >
                           <Plus size={16} /> Add {section.itemLabel || section.fields?.[0]?.label || section.title?.replace(/ Details$/i, "").replace(/s$/i, "") || "Item"}
-                        </button>
+                        </button> */}
                       </div>
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
@@ -2354,26 +2374,46 @@ const FormLayout = ({
                         <p className="text-sm text-gray-500 mb-3">
                           No {section.itemLabel ? `${section.itemLabel.toLowerCase()}s` : "items"} added yet.
                         </p>
-                        <button
+                        {/* <button
                           type="button"
                           onClick={() => addRow(section.key)}
                           className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] hover:bg-[#2b2b2b] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer shadow-sm"
                         >
                           + Add {section.itemLabel || section.title?.replace(/ Details$/i, "").replace(/s$/i, "") || "Item"}
-                        </button>
+                        </button> */}
                       </div>
                     ) : (
-                      (dynamicData[section.key] || []).map((rowData, rowIndex) => (
-                        <div key={rowData.id} className={`grid grid-cols-1 ${section.fields.length >= 4 ? "md:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]" : "md:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"} gap-4 items-end`}>
-                          {section.fields.map((field, fieldIndex) => {
+                      (dynamicData[section.key] || []).map((rowData, rowIndex) => {
+                        const visibleFields = section.fields.filter(
+                          (f) => !removedRowFields[`${section.key}_${rowData.id}_${f.name}`]
+                        );
+                        return (
+                        <div key={rowData.id} className={`grid grid-cols-1 ${visibleFields.length >= 4 ? "md:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]" : visibleFields.length === 2 ? "md:grid-cols-2 lg:grid-cols-[repeat(2,minmax(0,1fr))_auto]" : visibleFields.length === 1 ? "md:grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto]" : "md:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"} gap-4 items-end`}>
+                          {visibleFields.map((field, fieldIndex) => {
                             const isFieldRequired = isAdmin
                               ? false
                               : (section.onlyFirstRowRequired
                                   ? rowIndex === 0 && field.required !== false
                                   : field.required !== false);
+                            const fieldKey = `${section.key}_${rowData.id}_${field.name}`;
                             return (
-                              <div key={fieldIndex}>
-                                <Label text={field.label} required={isFieldRequired} />
+                              <div key={field.name || fieldIndex}>
+                                <div className="flex items-center justify-between mb-2">
+                                  <Label text={field.label} required={isFieldRequired} className="mb-0" />
+                                  {field.deletable && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        updateDynamicField(section.key, rowData.id, field.name, "");
+                                        setRemovedRowFields((prev) => ({ ...prev, [fieldKey]: true }));
+                                      }}
+                                      className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded p-1 transition-colors cursor-pointer"
+                                      title={`Delete ${field.label}`}
+                                    >
+                                      <Trash2 size={14} />
+                                    </button>
+                                  )}
+                                </div>
                                 <FormInput
                                   field={field}
                                   value={rowData.values[field.name]}
@@ -2396,7 +2436,8 @@ const FormLayout = ({
                             </button>
                           </div>
                         </div>
-                      ))
+                        );
+                      })
                     )}
                   </div>
                 )}

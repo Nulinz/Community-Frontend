@@ -215,7 +215,8 @@ const LandingPage = () => {
           <img
             src={assets.landing_bg}
             alt="Grad Envy Connected Ecosystem"
-            className="w-full h-auto min-h-[560px] sm:min-h-[660px] md:min-h-0 object-cover md:object-contain object-[100%_bottom] md:object-bottom block select-none pointer-events-none"
+            fetchPriority="high"
+            className="w-full h-auto min-h-[560px] sm:min-h-[660px] md:min-h-[540px] lg:min-h-[640px] xl:min-h-[720px] object-cover md:object-contain object-[100%_bottom] md:object-bottom block select-none pointer-events-none"
           />
 
           {/* Soft Mobile Overlay for text readability on small viewports */}
@@ -257,7 +258,7 @@ const LandingPage = () => {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. SECTION: WHY GRAD ENVY (Exact Screenshot UI Design)
+          2. SECTION: WHY GRAD ENVY 
       ───────────────────────────────────────────────────────────── */}
       <section id="why-choose" className="relative z-10 py-24 bg-[#010102] px-6 md:px-[80px] border-t border-white/10">
         <div className="w-full max-w-[1340px] mx-auto space-y-16">

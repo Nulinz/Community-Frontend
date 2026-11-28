@@ -202,6 +202,7 @@ const JobForm = () => {
   const [loading, setLoading] = useState(false);
   const [companyList, setCompanyList] = useState([]);
   const [companyOptions, setCompanyOptions] = useState(["Other"]);
+  const [companiesLoaded, setCompaniesLoaded] = useState(!isAdmin);
   const navigate = useNavigate();
   const { setTitle } = useTitle();
 
@@ -225,6 +226,8 @@ const JobForm = () => {
         }
       } catch (err) {
         console.error("Failed to load company names:", err);
+      } finally {
+        if (isMounted) setCompaniesLoaded(true);
       }
     };
     fetchCompanies();
@@ -397,6 +400,10 @@ const JobForm = () => {
       setLoading(false);
     }
   };
+
+  if (isAdmin && editData && !companiesLoaded) {
+    return <div className="p-6 text-sm text-gray-500">Loading...</div>;
+  }
 
   return (
     <FormLayout

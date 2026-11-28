@@ -24,6 +24,7 @@ const departments = [
   "AI / DS",
   "Mechanical",
   "Civil",
+  "Cybersecurity",
   "BME / Biotech",
   "Medical / Health",
   "Pharma",
@@ -141,29 +142,30 @@ const eventFormConfig = [
     onlyFirstRowRequired: true,
     itemLabel: "Schedule Item",
     fields: [
-      { name: "name", label: "Name", type: "text", colSpan: "md:col-span-4" },
-      { name: "startTime", label: "Start Time", type: "time", colSpan: "md:col-span-3" },
-      { name: "endTime", label: "End Time", type: "time", colSpan: "md:col-span-4" },
+      { name: "name", label: "Name", type: "text", colSpan: "md:col-span-4", placeholder: "e.g. Keynote / Pitching Session" },
+      { name: "startTime", label: "Start Time", type: "text", colSpan: "md:col-span-3", placeholder: "e.g. 10:00 AM", required: false, deletable: true },
+      { name: "endTime", label: "End Time", type: "text", colSpan: "md:col-span-4", placeholder: "e.g. 12:00 PM", required: false, deletable: true },
     ],
   },
-  // {
-  //   title: "Fees Details",
-  //   type: "static",
-  //    showWhen: { field: "registrationType", value: "Paid" },
-  //   fields: [
-  //     { name: "individualFees", label: "Individual Fees", type: "number" },
-  //     { name: "teamFees", label: "Team Fees", type: "number" },
-  //     { name: "lateFees", label: "Late Fees", type: "number" },
-  //   ],
-  // },
+  {
+    title: "Fees Details",
+    type: "static",
+    showWhen: { field: "registrationType", value: "Paid" },
+    fields: [
+      { name: "individualFees", label: "Individual Fees", type: "number" },
+      { name: "teamFees", label: "Team Fees", type: "number" },
+      { name: "lateFees", label: "Late Fees", type: "number" },
+    ],
+  },
   {
     title: "Prize Details",
     type: "static",
     fields: [
-      { name: "prizesAvailable", label: "Prizes Available", type: "radio", options: ["Yes", "No"], defaultValue: "No", required: false },
+      { name: "prizesAvailable", label: "Prizes Available", type: "radio", options: ["Yes", "No", "Not specified"], defaultValue: "No", required: false },
       { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "firstPrize", label: "1st Prize", type: "text", required: true },
-      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "secondPrize", label: "2nd Prize", type: "text", required: false },
-      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "thirdPrize", label: "3rd Prize", type: "text", required: false },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "secondPrize", label: "2nd Prize", type: "text", required: false, deletable: true },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "thirdPrize", label: "3rd Prize", type: "text", required: false, deletable: true },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "otherPrizes", label: "Other Prizes", type: "text", required: false },
       { name: "participationPrize", label: "Participation Certificate", type: "radio", options: ["Yes", "No"], defaultValue: "No", required: false },
     ],
   },
@@ -230,19 +232,19 @@ const eventFormConfig = [
     fields: [
       { name: "eligibilityDetails", label: "Eligibility Details", type: "text", required: false },
       { name: "allowedDepartments", label: "Allowed Departments", type: "multiselect", options: departments, required: false },
-      // { name: "teamOrIndividualEvent", label: "Team Or Individual Event", type: "radio", options: ["Team", "Individual", "Both"] },
-      // {
-      //   name: "teamSizeMinimum",
-      //   label: "Team Size Minimum",
-      //   type: "number",
-      //   showWhen: { field: "teamOrIndividualEvent", value: ["Team", "Both"] }  // ← array of values
-      // },
-      // {
-      //   name: "teamSizeMaximum",
-      //   label: "Team Size Maximum",
-      //   type: "number",
-      //   showWhen: { field: "teamOrIndividualEvent", value: ["Team", "Both"] }  // ← array of values
-      // },
+      { name: "teamOrIndividualEvent", label: "Team Or Individual Event", type: "radio", options: ["Team", "Individual", "Both"] },
+      {
+        name: "teamSizeMinimum",
+        label: "Team Size Minimum",
+        type: "number",
+        showWhen: { field: "teamOrIndividualEvent", value: ["Team", "Both"] }  // ← array of values
+      },
+      {
+        name: "teamSizeMaximum",
+        label: "Team Size Maximum",
+        type: "number",
+        showWhen: { field: "teamOrIndividualEvent", value: ["Team", "Both"] }  // ← array of values
+      },
     ],
   },
   {

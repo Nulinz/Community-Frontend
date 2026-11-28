@@ -475,6 +475,7 @@ const EventProfile = () => {
                                     <DataItem label="1st Prize" value={event.firstPrize || '-'} />
                                     <DataItem label="2nd Prize" value={event.secondPrize || '-'} />
                                     <DataItem label="3rd Prize" value={event.thirdPrize || '-'} />
+                                    <DataItem label="Other Prize" value={event.otherPrizes || '-'} />
                                     <DataItem label="Participation" value={event.participationPrize || '-'} />
                                 </div>
                             </InfoCard>

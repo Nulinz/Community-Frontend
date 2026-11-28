@@ -455,6 +455,7 @@ const ConferenceProfile = () => {
                                         <DataItem label="1st Prize" value={conference.firstPrize || '-'} />
                                         <DataItem label="2nd Prize" value={conference.secondPrize || '-'} />
                                         <DataItem label="3rd Prize" value={conference.thirdPrize || '-'} />
+                                        <DataItem label="Other Prize" value={conference.otherPrizes || '-'} />
                                         <DataItem label="Participation" value={conference.participationPrize || '-'} />
                                     </div>
                                 </InfoCard>

@@ -127,7 +127,7 @@ const getFreelanceFormConfig = ({ isAdmin, companyOptions }) => [
         label: "Duration",
         type: "select",
         options: [
-          "No Fixed Duration",
+          "Not Fixed",
           "1 Day",
           "3 Days",
           "5 Days",
@@ -250,6 +250,7 @@ const FreelanceForm = () => {
 
   const [companyList, setCompanyList] = useState([]);
   const [companyOptions, setCompanyOptions] = useState(["Other"]);
+  const [companiesLoaded, setCompaniesLoaded] = useState(!isAdmin);
 
   useEffect(() => {
     setTitle("Form");
@@ -271,6 +272,8 @@ const FreelanceForm = () => {
         }
       } catch (err) {
         console.error("Failed to load company names:", err);
+      } finally {
+        if (isMounted) setCompaniesLoaded(true);
       }
     };
     fetchCompanies();
@@ -390,6 +393,10 @@ const FreelanceForm = () => {
     }
   };
 
+  if (isAdmin && editData && !companiesLoaded) {
+    return <div className="p-6 text-sm text-gray-500">Loading...</div>;
+  }
+
   return (
     <FormLayout
       config={formConfig}
@@ -402,4 +409,4 @@ const FreelanceForm = () => {
   );
 };
 
-export default FreelanceForm;
+export default FreelanceForm;
