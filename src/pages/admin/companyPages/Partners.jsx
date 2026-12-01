@@ -97,7 +97,13 @@ const Partners = () => {
     <div className="space-y-6">
       {/* ── SEARCH & FILTER HEADER ───────────────────────────── */}
       <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-white p-4 md:p-6 rounded-[24px] border border-gray-200/80 shadow-xs">
-        <div className="relative flex-1 max-w-md">
+        <div
+          className={`relative w-full md:shrink-0 transition-all duration-300 ${
+            searchQuery
+              ? "md:w-[420px] lg:w-[500px]"
+              : "md:w-72"
+          }`}
+        >
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
           <input
             type="text"
@@ -110,7 +116,7 @@ const Partners = () => {
 
         {/* Company Type Filter Tabs */}
         {companyTypes.length > 1 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-2 min-w-0 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {companyTypes.map((type) => (
               <button
                 key={type}
@@ -225,9 +231,9 @@ const Partners = () => {
                     )}
 
                     {/* Tech Stack Pills */}
-                    {techList.length > 0 && (
+                    {/* {techList.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-4">
-                        {techList.slice(0, 3).map((tech, idx) => (
+                        {techList.slice(0, 1).map((tech, idx) => (
                           <span
                             key={idx}
                             className="bg-slate-50 text-slate-700 border border-slate-200/70 text-[11px] font-bold px-2.5 py-1 rounded-lg"
@@ -235,13 +241,13 @@ const Partners = () => {
                             {tech}
                           </span>
                         ))}
-                        {techList.length > 3 && (
+                        {techList.length > 1 && (
                           <span className="bg-slate-100 text-slate-500 text-[11px] font-bold px-2 py-1 rounded-lg">
-                            +{techList.length - 3}
+                            +{techList.length - 1}
                           </span>
                         )}
                       </div>
-                    )}
+                    )} */}
                   </div>
                 </div>
 

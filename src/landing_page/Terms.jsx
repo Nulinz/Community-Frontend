@@ -248,7 +248,7 @@ const Terms = ({ showLayout = true }) => {
             <span className="feature-dot"></span> 5. Payments and Third-Party Payment Services
           </h2>
           <p>
-            5.1. GradEnvy uses Razorpay and Apple pay as a payment gateway for applicable transactions.
+            5.1. GradEnvy uses Razorpay and Apple In-App Purchase as a payment gateway for applicable transactions.
           </p>
           <p>
             5.2. Users must provide accurate payment information and complete the applicable payment authorisation process.
@@ -257,7 +257,7 @@ const Terms = ({ showLayout = true }) => {
             5.3. The ₹499 Pro price is inclusive of applicable taxes. No additional subscription tax charge is intended to be added to this displayed price, although separately purchased services may have their own disclosed prices and applicable charges.
           </p>
           <p>
-            5.4. Payment processing may be subject to Apple pay and Razorpay's applicable terms, security procedures and payment methods.
+            5.4. Payment processing may be subject to Apple In-App Purchase and Razorpay's applicable terms, security procedures and payment methods.
           </p>
           <p>
             5.5. GradEnvy does not require users to disclose payment passwords, PINs or one-time passwords to customer support.

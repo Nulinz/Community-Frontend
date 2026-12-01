@@ -24,6 +24,7 @@ const departments = [
   "AI / DS",
   "Mechanical",
   "Civil",
+  "Cybersecurity",
   "BME / Biotech",
   "Medical / Health",
   "Pharma",
@@ -118,8 +119,8 @@ const competitionFormConfig = [
     itemLabel: "Schedule Item",
     fields: [
       { name: "name", label: "Name", type: "text", placeholder: "e.g. Keynote / Pitching Session" },
-      { name: "startTime", label: "Start Time", type: "time" },
-      { name: "endTime", label: "End Time", type: "time" },
+      { name: "startTime", label: "Start Time", type: "text", placeholder: "e.g. 10:00 AM", required: false, deletable: true },
+      { name: "endTime", label: "End Time", type: "text", placeholder: "e.g. 12:00 PM", required: false, deletable: true },
     ],
   },
 
@@ -185,10 +186,11 @@ const competitionFormConfig = [
     title: "Prizes & Recognition",
     type: "static",
     fields: [
-      { name: "prizesAvailable", label: "Prizes Available", type: "radio", options: ["Yes", "No"], defaultValue: "No", required: false },
+      { name: "prizesAvailable", label: "Prizes Available", type: "radio", options: ["Yes", "No", "Not specified"], defaultValue: "No", required: false },
       { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "firstPrize", label: "1st Prize", type: "text", required: false },
-      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "secondPrize", label: "2nd Prize", type: "text", required: false },
-      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "thirdPrize", label: "3rd Prize", type: "text", required: false },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "secondPrize", label: "2nd Prize", type: "text", required: false, deletable: true },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "thirdPrize", label: "3rd Prize", type: "text", required: false, deletable: true },
+      { showWhen: { field: "prizesAvailable", value: "Yes" }, name: "otherPrizes", label: "Other Prizes", type: "text", required: false },
       { name: "participationPrize", label: "Participation Certificate", type: "radio", options: ["Yes", "No"], defaultValue: "No", required: false },
     ],
   },

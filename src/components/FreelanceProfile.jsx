@@ -22,8 +22,9 @@ const FreelanceProfile = ({ module = 'admin' }) => {
   const navigate = useNavigate();
   const { setTitle } = useTitle()
   useEffect(() => {
-    setTitle("Freelance Profile")
-  }, [])
+    const isAdmin = module === "admin" || user?.role === "admin";
+    setTitle(isAdmin ? "Envy Profile" : "Project profile");
+  }, [module, user?.role, setTitle]);
   const updateStatus = async (status, rejected_reason) => {
     try {
       setStatusLoading(true);

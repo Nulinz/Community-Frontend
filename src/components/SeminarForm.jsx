@@ -23,6 +23,7 @@ const departments = [
   "AI / DS",
   "Mechanical",
   "Civil",
+  "Cybersecurity",
   "BME / Biotech",
   "Medical / Health",
   "Pharma",

@@ -438,6 +438,7 @@ const CompetitionProfile = () => {
                                         <DataItem label="1st Prize" value={competition.firstPrize || '-'} />
                                         <DataItem label="2nd Prize" value={competition.secondPrize || '-'} />
                                         <DataItem label="3rd Prize" value={competition.thirdPrize || '-'} />
+                                        <DataItem label="Other Prize" value={competition.otherPrizes || '-'} />
                                         <DataItem label="Participation" value={competition.participationPrize || '-'} />
                                     </div>
                                 </InfoCard>
