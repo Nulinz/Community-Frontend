@@ -449,7 +449,7 @@ const ConferenceProfile = () => {
                                 </InfoCard>
                             )}
 
-                            {(conference.prizesAvailable === "Yes" || conference.firstPrize || conference.secondPrize || conference.thirdPrize || conference.participationPrize) && (
+                            {conference.prizesAvailable === "Yes" && (
                                 <InfoCard title="Prize Details">
                                     <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
                                         <DataItem label="1st Prize" value={conference.firstPrize || '-'} />
@@ -477,7 +477,7 @@ const ConferenceProfile = () => {
                                     <div className="grid grid-cols-2 gap-4">
                                         <DataItem label="Food Provided" value={conference.foodProvide} />
                                         <DataItem label="Food Type" value={conference.vegNonVeg} />
-                                        <DataItem label="Accommodation" value={conference.accommodationProvide} />
+                                        {/* <DataItem label="Accommodation" value={conference.accommodationProvide} /> */}
                                         <DataItem label="Snacks" value={conference.midnightSnacks} />
                                     </div>
                                 </InfoCard>

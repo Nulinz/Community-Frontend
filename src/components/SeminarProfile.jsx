@@ -293,11 +293,11 @@ const SeminarProfile = () => {
                 </div>
 
                 {/* Tabs & Actions */}
-                <div className="flex flex-col lg:flex-row justify-between lg:items-center xl:items-center gap-4 xl:gap-0 pb-4 mb-6">
-                    <div className="flex flex-wrap xl:flex-nowrap gap-3">
+                <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 mb-6">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <button
                             onClick={() => setActiveTab('overview')}
-                            className={`px-[16px] py-[10px] rounded-full font-source text-[16px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'overview' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white'}`}
+                            className={`whitespace-nowrap shrink-0 px-4 py-2.5 rounded-full font-source text-sm sm:text-[15px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'overview' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white hover:bg-gray-50'}`}
                         >
                             Overview
                         </button>
@@ -305,26 +305,26 @@ const SeminarProfile = () => {
                             <>
                                 <button
                                     onClick={() => setActiveTab('applied')}
-                                    className={`px-[16px] py-[10px] rounded-full font-source text-[16px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'applied' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white'}`}
+                                    className={`whitespace-nowrap shrink-0 px-4 py-2.5 rounded-full font-source text-sm sm:text-[15px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'applied' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white hover:bg-gray-50'}`}
                                 >
                                     Applied List
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('attendance')}
-                                    className={`px-[16px] py-[10px] rounded-full font-source text-[16px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'attendance' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white'}`}
+                                    className={`whitespace-nowrap shrink-0 px-4 py-2.5 rounded-full font-source text-sm sm:text-[15px] font-medium leading-none tracking-normal transition-colors ${activeTab === 'attendance' ? 'bg-[#171717] text-[#ffffff]' : 'text-[#344054] border border-gray-400 bg-white hover:bg-gray-50'}`}
                                 >
                                     Attendance
                                 </button>
                             </>
                         )}
                     </div>
-                    <div className="flex flex-wrap xl:flex-nowrap gap-3 md:gap-4 items-center">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <OrderCountDisplay orderCount={seminar.order_count} variant="badge" />
                         {
                             seminar.status === "approved" &&
                             <>
-                                <span className={`flex items-center gap-2 px-4 py-2 rounded-full text-[12px] font-bold border ${seminar.isActive ? 'bg-[#E6F8EE] text-[#0ca678] border-[#c3fae8]' : 'bg-gray-50 text-secondary border-gray-200'}`}>
-                                    <div className={`w-2 h-2 rounded-full ${seminar.isActive ? 'bg-[#0ca678]' : 'bg-secondary'}`}></div>
+                                <span className={`whitespace-nowrap shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border ${seminar.isActive ? 'bg-[#E6F8EE] text-[#0ca678] border-[#c3fae8]' : 'bg-gray-50 text-secondary border-gray-200'}`}>
+                                    <span className={`w-2 h-2 rounded-full shrink-0 ${seminar.isActive ? 'bg-[#0ca678]' : 'bg-secondary'}`}></span>
                                     {seminar.isActive ? 'Active' : 'Inactive'}
                                 </span>
                                 <ConfirmActionButton
@@ -337,15 +337,17 @@ const SeminarProfile = () => {
                                 />
                                 <button
                                     onClick={() => setIsQRModalOpen(true)}
-                                    className="flex gap-2 items-center bg-[#171717] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#171717] transition-all shadow-sm"
+                                    className="whitespace-nowrap shrink-0 flex gap-2 items-center bg-[#171717] text-white px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#2a2a2a] transition-all shadow-sm"
                                 >
-                                    <QrCode size={18} /> QR Code
+                                    <QrCode size={16} className="shrink-0" />
+                                    <span>QR Code</span>
                                 </button>
                                 <button
                                     onClick={() => { setIsAddPostModalOpen(true); setSelectedFiles([]); }}
-                                    className="flex gap-2 items-center bg-white border border-[#D0D5DD] text-gray-700 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
+                                    className="whitespace-nowrap shrink-0 flex gap-2 items-center bg-white border border-[#D0D5DD] text-gray-700 px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
                                 >
-                                    <Plus size={18} /> Add Post
+                                    <Plus size={16} className="shrink-0" />
+                                    <span>Add Post</span>
                                 </button>
                                 <button
                                     onClick={() =>
@@ -354,12 +356,13 @@ const SeminarProfile = () => {
                                             { state: { editData: seminar } }
                                         )
                                     }
-                                    className="flex gap-2 items-center bg-white border border-[#D0D5DD] text-gray-700 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
+                                    className="whitespace-nowrap shrink-0 flex gap-2 items-center bg-white border border-[#D0D5DD] text-gray-700 px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
                                 >
-                                    <SquarePen size={18} /> Edit Details
+                                    <SquarePen size={16} className="shrink-0" />
+                                    <span>Edit Details</span>
                                 </button>
-
-                            </>}
+                            </>
+                        }
 
                         {
                             user.role === "admin" && seminar.status === "pending" && <StatusActionButtons type="Seminar" isSubmitting={statusLoading} onConfirm={updateStatus} />
@@ -477,7 +480,7 @@ const SeminarProfile = () => {
                                     <div className="grid grid-cols-2 gap-4">
                                         <DataItem label="Food Provided" value={seminar.foodProvide} />
                                         <DataItem label="Food Type" value={seminar.vegNonVeg} />
-                                        <DataItem label="Accommodation" value={seminar.accommodationProvide} />
+                                        {/* <DataItem label="Accommodation" value={seminar.accommodationProvide} /> */}
                                         <DataItem label="Snacks" value={seminar.midnightSnacks} />
                                     </div>
                                 </InfoCard>

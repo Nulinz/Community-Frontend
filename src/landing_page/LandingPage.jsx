@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
+import AppWaitlistModal from "../components/AppWaitlistModal";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -24,12 +25,14 @@ import {
   GraduationCap,
   Menu,
   X,
+  Download,
 } from "lucide-react";
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [waitlistModalOpen, setWaitlistModalOpen] = useState(false);
 
   // Intersection observer state for smooth entrance transitions
   const careerOsRef = useRef(null);
@@ -142,6 +145,13 @@ const LandingPage = () => {
               className="hidden lg:inline-flex px-3.5 py-1.5 xl:px-5 xl:py-2 2xl:px-6 rounded-full text-xs xl:text-sm font-semibold bg-white text-black hover:bg-gray-100 shadow-md transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
             >
               College Sign in
+            </button>
+            <button
+              onClick={() => scrollToSection("download-app")}
+              className="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-black hover:bg-gray-100 shadow-md transition-all active:scale-95 whitespace-nowrap"
+            >
+              <Download size={14} />
+              Download App
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -338,7 +348,7 @@ const LandingPage = () => {
           APP DOWNLOAD SECTION: OUR APPLICATION IS NOW AVAILABLE (#111827)
           Flush at screen left 0 with 480px height
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative z-10 bg-[#111827] border-t border-b border-white/10 overflow-hidden w-full min-h-[480px] lg:h-[480px] flex items-center">
+      <section id="download-app" className="relative z-10 bg-[#111827] border-t border-b border-white/10 overflow-hidden w-full min-h-[480px] lg:h-[480px] flex items-center">
         <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center">
           {/* Left Column: Full-Height Image positioned flush at screen Left 0 */}
           <div className="lg:col-span-6 xl:col-span-6 h-full flex items-center justify-start overflow-hidden">
@@ -383,11 +393,10 @@ const LandingPage = () => {
                 </div>
               </a>
 
-              {/* Apple App Store Badge */}
-              <a
-                href="https://apps.apple.com/us/app/gradenvy/id6820358213"
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* Apple App Store Badge (opens iOS waitlist lead form until App Store release is live) */}
+              <button
+                type="button"
+                onClick={() => setWaitlistModalOpen(true)}
                 className="flex-1 sm:flex-none bg-[#1E293B]/90 hover:bg-[#1E293B] border border-white/15 px-3 py-2 sm:px-5 sm:py-3 rounded-xl sm:rounded-[12px] flex items-center justify-center sm:justify-start gap-2 sm:gap-3.5 transition-all duration-300 hover:scale-105 shadow-xl group cursor-pointer min-w-0"
               >
                 <img
@@ -403,7 +412,7 @@ const LandingPage = () => {
                     App Store
                   </span>
                 </div>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -1380,6 +1389,12 @@ const LandingPage = () => {
           </div>
         </div>
       </footer>
+
+      <AppWaitlistModal
+        isOpen={waitlistModalOpen}
+        onClose={() => setWaitlistModalOpen(false)}
+        platform="ios"
+      />
     </div>
   );
 };

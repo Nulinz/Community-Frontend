@@ -33,9 +33,11 @@ export const getTodayDateString = () => {
  */
 export const resolveDateConstraint = (constraint, data) => {
   if (!constraint) return undefined;
-  if (typeof constraint === "function") return constraint(data);
-  if (constraint === "today" || constraint === "current") return getTodayDateString();
-  return constraint;
+  const resolved = typeof constraint === "function" ? constraint(data) : constraint;
+  if (!resolved) return undefined;
+  if (resolved === "today" || resolved === "current") return getTodayDateString();
+  if (typeof resolved === "string" && resolved.includes("T")) return resolved.split("T")[0];
+  return resolved;
 };
 
 /**

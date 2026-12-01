@@ -145,11 +145,11 @@ const EventProfile = () => {
 
     // Derived visibility flags to establish balanced, gap-free grid alignments across rows
     const hasPrizes = Boolean(
-        event?.prizesAvailable === "Yes" ||
-        event?.firstPrize ||
-        event?.secondPrize ||
-        event?.thirdPrize ||
-        event?.participationPrize
+        event?.prizesAvailable === "Yes" 
+        // event?.firstPrize ||
+        // event?.secondPrize ||
+        // event?.thirdPrize ||
+        // event?.participationPrize
     );
 
     const hasTeamRules = Boolean(
@@ -481,31 +481,33 @@ const EventProfile = () => {
                             </InfoCard>
                         )}
 
-                        {/* Section 2: Food, Accommodation & Venue (3 cards displayed across the row) */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            <InfoCard title="Food Details">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <DataItem label="Food Provided" value={event.foodProvide} />
-                                    <DataItem label="Food Type" value={event.vegNonVeg} />
-                                    <DataItem label="Snacks" value={event.midnightSnacks} />
-                                </div>
-                            </InfoCard>
+                        {/* Section 2: Food, Accommodation & Venue (3 cards displayed across the row for Offline/Hybrid) */}
+                        {["offline", "hybrid"].includes(String(event?.mode || "").trim().toLowerCase()) && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <InfoCard title="Food Details">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <DataItem label="Food Provided" value={event.foodProvide} />
+                                        <DataItem label="Food Type" value={event.vegNonVeg} />
+                                        <DataItem label="Snacks" value={event.midnightSnacks} />
+                                    </div>
+                                </InfoCard>
 
-                            <InfoCard title="Accommodation Details">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <DataItem label="Accommodation" value={event.accommodationProvide} />
-                                    <DataItem label="Separated for Boys & Girls" value={event.separatedForBoysGirls} />
-                                    <DataItem label="Outstation Participants" value={event.onlyForOutstationParticipants} />
-                                </div>
-                            </InfoCard>
+                                <InfoCard title="Accommodation Details">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <DataItem label="Accommodation" value={event.accommodationProvide} />
+                                        <DataItem label="Separated for Boys & Girls" value={event.separatedForBoysGirls} />
+                                        <DataItem label="Outstation Participants" value={event.onlyForOutstationParticipants} />
+                                    </div>
+                                </InfoCard>
 
-                            <InfoCard title="Venue Details">
-                                <div className="space-y-4">
-                                    <DataItem label="Venue Name" value={event.venueName} />
-                                    <DataItem label="Address" value={formatAddress(event)} />
-                                </div>
-                            </InfoCard>
-                        </div>
+                                <InfoCard title="Venue Details">
+                                    <div className="space-y-4">
+                                        <DataItem label="Venue Name" value={event.venueName} />
+                                        <DataItem label="Address" value={formatAddress(event)} />
+                                    </div>
+                                </InfoCard>
+                            </div>
+                        )}
 
                         {/* Section 3: Program Structure & Incharges (Only renders when data exists, auto-sizing columns) */}
                         {programCardsCount > 0 && (

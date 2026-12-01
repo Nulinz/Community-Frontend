@@ -63,7 +63,7 @@ const companyFormConfig = [
         name: "companyType",
         label: "Company Type",
         type: "select",
-        options: ["Startup", "Small & Medium Business (SMB/SME)", "MNC", "Agency", "Enterprise", "Non-Profit / NGO", "Government Organization", "Educational Institution", "Research Organization", "Private Limited(Pvt.Ltd.)", "Public Limited (Ltd.)", "Other"],
+        options: ["Startup", "Small & Medium Business (SMB/SME)", "MNC", "Agency", "Enterprise", "Non-Profit / NGO", "Government Organization", "Educational Institution","Joint Ventures" ,"Research Organization", "Private Limited(Pvt.Ltd.)", "Public Limited (Ltd.)", "Other"],
       },
       {
         name: "industry",

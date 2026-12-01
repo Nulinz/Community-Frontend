@@ -88,7 +88,7 @@ const getJobFormConfig = ({ isAdmin, companyOptions }) => [
       },
       { name: "totalOpenings", label: "Total Openings", type: "number" },
       { name: "jobStartDate", label: "Job Start Date", type: "date", required: false },
-      { name: "applicationDeadline", label: "Application Deadline", type: "date" },
+      { name: "applicationDeadline", label: "Application Deadline", type: "date", required: false },
       {
         name: "salaryType",
         label: "Salary",

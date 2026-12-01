@@ -432,7 +432,7 @@ const CompetitionProfile = () => {
                                 </InfoCard>
                             )}
 
-                            {(competition.prizesAvailable === "Yes" || competition.firstPrize || competition.secondPrize || competition.thirdPrize || competition.participationPrize) && (
+                            {(competition.prizesAvailable === "Yes" ) && (
                                 <InfoCard title="Prize Details">
                                     <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
                                         <DataItem label="1st Prize" value={competition.firstPrize || '-'} />
@@ -483,14 +483,16 @@ const CompetitionProfile = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                            <InfoCard title="Food & Accommodation">
-                                <div className="grid grid-cols-2 gap-4">
-                                    <DataItem label="Food Provided" value={competition.foodProvide} />
-                                    <DataItem label="Food Type" value={competition.vegNonVeg} />
-                                    <DataItem label="Accommodation" value={competition.accommodationProvide} />
-                                    <DataItem label="Snacks" value={competition.midnightSnacks} />
-                                </div>
-                            </InfoCard>
+                            {["offline", "hybrid"].includes(String(competition?.mode || "").trim().toLowerCase()) && (
+                                <InfoCard title="Food & Accommodation">
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <DataItem label="Food Provided" value={competition.foodProvide} />
+                                        <DataItem label="Food Type" value={competition.vegNonVeg} />
+                                        {/* <DataItem label="Accommodation" value={competition.accommodationProvide} /> */}
+                                        <DataItem label="Snacks" value={competition.midnightSnacks} />
+                                    </div>
+                                </InfoCard>
+                            )}
 
                             <InfoCard title="Team Rules">
                                 <div className="grid grid-cols-2 gap-4">
@@ -500,12 +502,14 @@ const CompetitionProfile = () => {
                                 </div>
                             </InfoCard>
 
-                            <InfoCard title="Venue Details">
-                                <div className="space-y-4">
-                                    <DataItem label="Venue Name" value={competition.venueName} />
-                                    <DataItem label="Address" value={formatAddress(competition)} />
-                                </div>
-                            </InfoCard>
+                            {["offline", "hybrid"].includes(String(competition?.mode || "").trim().toLowerCase()) && (
+                                <InfoCard title="Venue Details">
+                                    <div className="space-y-4">
+                                        <DataItem label="Venue Name" value={competition.venueName} />
+                                        <DataItem label="Address" value={formatAddress(competition)} />
+                                    </div>
+                                </InfoCard>
+                            )}
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -515,7 +519,7 @@ const CompetitionProfile = () => {
                                         {competition.rounds.map((round, index) => (
                                             <DataItem
                                                 key={index}
-                                                label={`Round ${round.roundNumber}: ${round.roundName}`}
+                                                label={`Round ${index + 1}: ${round.roundName}`}
                                                 value={round.roundDescription}
                                             />
                                         ))}

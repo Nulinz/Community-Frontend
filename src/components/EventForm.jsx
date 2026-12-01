@@ -147,16 +147,16 @@ const eventFormConfig = [
       { name: "endTime", label: "End Time", type: "text", colSpan: "md:col-span-4", placeholder: "e.g. 12:00 PM", required: false, deletable: true },
     ],
   },
-  {
-    title: "Fees Details",
-    type: "static",
-    showWhen: { field: "registrationType", value: "Paid" },
-    fields: [
-      { name: "individualFees", label: "Individual Fees", type: "number" },
-      { name: "teamFees", label: "Team Fees", type: "number" },
-      { name: "lateFees", label: "Late Fees", type: "number" },
-    ],
-  },
+  // {
+  //   title: "Fees Details",
+  //   type: "static",
+  //   showWhen: { field: "registrationType", value: "Paid" },
+  //   fields: [
+  //     { name: "individualFees", label: "Individual Fees", type: "number" },
+  //     { name: "teamFees", label: "Team Fees", type: "number" },
+  //     { name: "lateFees", label: "Late Fees", type: "number" },
+  //   ],
+  // },
   {
     title: "Prize Details",
     type: "static",
