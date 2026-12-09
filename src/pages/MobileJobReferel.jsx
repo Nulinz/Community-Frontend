@@ -14,7 +14,7 @@ const MobileJobRedirect = () => {
     const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
 
     if (isIOS) {
-      window.location.replace("https://apps.apple.com/us/app/gradenvy/id6820358213");
+      window.location.replace("https://apps.apple.com/us/app/grad-envy/id6830155823");
     } else {
       // Play Store deep link with job_id for Android
       const playStoreUrl =
