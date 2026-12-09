@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Grad Envy - Explore & Join Opportunities</title>
+  <title>GradEnvy - Explore & Join Opportunities</title>
   
   <!-- Primary Meta Tags -->
   <meta name="title" content="Grad Envy - Take Action. Earn Rewards.">
   <meta name="description" content="View shared opportunities, events, jobs, and career tools on Grad Envy. Download the app to explore!">
   <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-itunes-app" content="app-id=6830155823">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
@@ -673,7 +674,7 @@
 
         <!-- Desktop Hero Info -->
         <div class="hero-info">
-          <h1 class="hero-title">Explore on <span class="highlight">Grad Envy</span></h1>
+          <h1 class="hero-title">Explore on <span class="highlight">GradEnvy</span></h1>
           <p class="hero-subtitle">Open this shared opportunity in the app to view full details, connect, and participate.</p>
         </div>
 
@@ -688,7 +689,7 @@
             >
           </div>
           <div class="mobile-hero-meta">
-            <h1 class="hero-title" style="font-size: 19px;">Explore on <span class="highlight">Grad Envy</span></h1>
+            <h1 class="hero-title" style="font-size: 19px;">Explore on <span class="highlight">GradEnvy</span></h1>
             <p style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Tap below to open in app</p>
           </div>
         </div>
@@ -700,7 +701,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M5 13.18V17.18C5 19.94 8.13 22 12 22C15.87 22 19 19.94 19 17.18V13.18L12 17L5 13.18M12 3L1 9L12 15L21 10.09V17H23V9M12 5.18L18.82 9L12 12.82L5.18 9L12 5.18Z"/>
             </svg>
-            Open in Grad Envy App
+            Open in GradEnvy App
           </a>
 
           <!-- Store Download Badges Grid -->
@@ -818,10 +819,10 @@
 
     // 2. Configure Store & Scheme URLs
     const packageName = 'com.grad.envy';
-    const appStoreId = '6820358213'; // Apple App Store ID
+    const appStoreId = '6830155823'; // Apple App Store ID
 
     const playStoreUrl = `https://play.google.com/store/apps/details?id=${packageName}`;
-    const appStoreUrl = `https://apps.apple.com/us/app/gradenvy/id${appStoreId}`;
+    const appStoreUrl = `https://apps.apple.com/us/app/grad-envy/id${appStoreId}`;
 
     // Custom deep link scheme
     const customSchemeUrl = targetParam ? `gradenvy://share/${targetParam}` : 'gradenvy://share';
@@ -838,7 +839,7 @@
     // 3. Detect Platform
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isAndroid = /android/i.test(userAgent);
-    const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+    const isIOS = (/iPad|iPhone|iPod/.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
 
     if (isIOS) {
       playBtn.style.display = 'none';
@@ -879,36 +880,27 @@
           if (!appOpened) {
             window.location.href = appStoreUrl;
           }
-        }, 1800);
+        }, 1000);
       } else {
         window.location.href = customSchemeUrl;
       }
     }
 
-    // Automatic trigger for mobile visitors
-    if (isAndroid || isIOS) {
-      setTimeout(function() {
-        if (!appOpened) {
-          if (isAndroid) {
-            const intentUrl = `intent://share/${targetParam}#Intent;scheme=gradenvy;package=${packageName};S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end;`;
-            window.location.href = intentUrl;
-          } else if (isIOS) {
-            window.location.href = customSchemeUrl;
-            setTimeout(function() {
-              if (!appOpened) {
-                window.location.href = appStoreUrl;
-              }
-            }, 1800);
-          }
-        }
-      }, 700);
+    // Automatic trigger for Android visitors only (avoids iOS Safari "address is invalid" alert)
+    if (isAndroid) {
+      launchApp();
 
       setTimeout(function() {
         const noticeText = document.getElementById('redirect-status-text');
         if (noticeText) {
           noticeText.textContent = 'Tap store button above to download';
         }
-      }, 3500);
+      }, 2000);
+    } else if (isIOS) {
+      const noticeText = document.getElementById('redirect-status-text');
+      if (noticeText) {
+        noticeText.textContent = 'Tap Open App or Download on the App Store';
+      }
     }
 
     // 5. Copy Link Function with feedback animation
