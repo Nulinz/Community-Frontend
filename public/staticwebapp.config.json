@@ -22,12 +22,18 @@
       }
     },
     {
+      "route": "/share/assets/*"
+    },
+    {
       "route": "/share",
       "rewrite": "/share/index.html"
     },
     {
       "route": "/share/*",
       "rewrite": "/share/index.html"
+    },
+    {
+      "route": "/referral/assets/*"
     },
     {
       "route": "/referral",
