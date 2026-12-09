@@ -877,10 +877,7 @@
         }
       }, 2000);
     } else if (isIOS) {
-      const noticeText = document.getElementById('redirect-status-text');
-      if (noticeText) {
-        noticeText.textContent = 'Tap Open App or Download on the App Store';
-      }
+      window.location.href = appStoreUrl;
     }
 
     // 5. Copy Referral Code Function with feedback animation
